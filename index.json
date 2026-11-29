@@ -4,8 +4,8 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 60,
-  "points": 281468,
+  "surveyed": 61,
+  "points": 288122,
   "corners_labelled": 404,
   "corrected": 9
  },
@@ -1219,7 +1219,21 @@
    "type": "original",
    "reverse": true,
    "slug": "fishermans-ranch-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/fishermans-ranch-reverse.json",
+    "track": "Fishermans Ranch (Reverse)",
+    "points": 6654,
+    "manual_points": 6654,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 0,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-28T22:09:23.450187+00:00",
+    "bytes": 1009504
+   }
   },
   {
    "official_id": "d066e4",
