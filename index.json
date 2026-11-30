@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 63,
-  "points": 295817,
-  "corners_labelled": 413,
+  "surveyed": 64,
+  "points": 297894,
+  "corners_labelled": 420,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -121,7 +121,21 @@
    "type": "original",
    "reverse": true,
    "slug": "alsace-test-course-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/alsace-test-course-reverse.json",
+    "track": "Alsace - Test Course (Reverse)",
+    "points": 2077,
+    "manual_points": 2038,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 7,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-29T22:44:21.486924+00:00",
+    "bytes": 313968
+   }
   },
   {
    "official_id": "5ba087",
