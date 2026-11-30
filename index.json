@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 62,
-  "points": 292114,
-  "corners_labelled": 404,
+  "surveyed": 63,
+  "points": 295817,
+  "corners_labelled": 413,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -1303,7 +1303,21 @@
    "type": "real",
    "reverse": false,
    "slug": "goodwood-motor-circuit",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/goodwood-motor-circuit.json",
+    "track": "Goodwood Motor Circuit",
+    "points": 3703,
+    "manual_points": 3626,
+    "elevation_pct": 100.0,
+    "runs": 3,
+    "sources": 1,
+    "finish_crossings": 3,
+    "corners": 9,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-29T21:55:04.696747+00:00",
+    "bytes": 561021
+   }
   },
   {
    "official_id": "c2fd94",
