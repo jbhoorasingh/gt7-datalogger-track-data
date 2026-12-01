@@ -5,7 +5,7 @@
   "track": "Colorado Springs - Lake (Reverse)",
   "runs": 2,
   "source_runs": {"ee31b971390e":2},
-  "updated_at": "2026-11-27T23:27:02.821408+00:00",
+  "updated_at": "2026-11-30T14:07:56.722340+00:00",
   "official": {"track":"Colorado Springs","layout":"Lake","official_id":"46d3f1","official_name":"Colorado Springs - Lake (Reverse)","turns":15,"length_m":2990,"reverse":true}
  },
  "edges": [
@@ -2874,7 +2874,25 @@
   {"x":-244.517,"z":-533.725,"hx":-0.80328,"hz":-0.5956,"lap":4},
   {"x":-252.541,"z":-522.893,"hx":-0.81076,"hz":-0.58538,"lap":5}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"Turn 1","direction":"L","apex":{"x":-344.4,"z":-571.8},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"Turn 2","direction":"L","apex":{"x":-449.5,"z":-531.4},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"Turn 3","direction":"R","apex":{"x":-429.3,"z":-406.2},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"Turn 4","direction":"L","apex":{"x":-516.1,"z":-313.3},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"Turn 5","direction":"R","apex":{"x":-572.7,"z":-165.8},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"Turn 6","direction":"L","apex":{"x":-596.9,"z":-87.1},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"Turn 7","direction":"L","apex":{"x":-308.1,"z":86.6},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"Turn 8","direction":"R","apex":{"x":-192.9,"z":30.1},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"Turn 9","direction":"L","apex":{"x":-57.6,"z":68.5},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"Turn 10","direction":"R","apex":{"x":47.4,"z":76.5},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"Turn 11","direction":"L","apex":{"x":158.5,"z":185.6},"entry":null,"exit":null,"note":""},
+  {"n":12,"name":"Turn 12","direction":"R","apex":{"x":243.4,"z":88.7},"entry":null,"exit":null,"note":""},
+  {"n":13,"name":"Turn 13","direction":"L","apex":{"x":346.4,"z":-95.1},"entry":null,"exit":null,"note":""},
+  {"n":14,"name":"Turn 14","direction":"R","apex":{"x":243.4,"z":-186},"entry":null,"exit":null,"note":""},
+  {"n":15,"name":"Turn 15","direction":"L","apex":{"x":102,"z":-262.8},"entry":null,"exit":null,"note":""},
+  {"n":16,"name":"Turn 16","direction":"R","apex":{"x":-118.2,"z":-262.8},"entry":null,"exit":null,"note":""},
+  {"n":17,"name":"Turn 17","direction":"L","apex":{"x":-192.9,"z":-462.8},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
  "sectors": [
   {"n":1,"name":"","end":{"x":-439.7,"z":71.5}},
