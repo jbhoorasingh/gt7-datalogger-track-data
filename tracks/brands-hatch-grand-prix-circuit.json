@@ -5,7 +5,7 @@
   "track": "Brands Hatch Grand Prix Circuit",
   "runs": 2,
   "source_runs": {"ee31b971390e":2},
-  "updated_at": "2026-11-29T00:09:52.064305+00:00",
+  "updated_at": "2026-11-30T14:29:06.338078+00:00",
   "official": {"track":"Brands Hatch","layout":"Grand Prix Circuit","official_id":"3f4c16","official_name":"Brands Hatch Grand Prix Circuit","turns":9,"length_m":3946,"reverse":false}
  },
  "edges": [
@@ -4006,7 +4006,24 @@
   {"x":-138.857,"z":-396.163,"hx":0.90819,"hz":-0.41855,"lap":3},
   {"x":-143.382,"z":-405.909,"hx":0.8995,"hz":-0.43691,"lap":4}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"Turn 1","direction":"R","apex":{"x":98.1,"z":-441.6},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"Turn 2","direction":"R","apex":{"x":115.7,"z":-147.4},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"Turn 3","direction":"L","apex":{"x":27.4,"z":-353.3},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"Turn 4","direction":"L","apex":{"x":-266.8,"z":-182.7},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"Turn 5","direction":"R","apex":{"x":-47.3,"z":-88.8},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"Turn 6","direction":"R","apex":{"x":403.9,"z":154.4},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"Turn 7","direction":"R","apex":{"x":316.7,"z":441.2},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"Turn 8","direction":"R","apex":{"x":202.8,"z":462.6},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"Turn 9","direction":"R","apex":{"x":64.7,"z":410.4},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"Turn 10","direction":"R","apex":{"x":-18.4,"z":323.3},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"Turn 11","direction":"L","apex":{"x":3,"z":88.7},"entry":null,"exit":null,"note":""},
+  {"n":12,"name":"Turn 12","direction":"R","apex":{"x":-406.6,"z":-171.7},"entry":null,"exit":null,"note":""},
+  {"n":13,"name":"Turn 13","direction":"R","apex":{"x":-341.3,"z":-281},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
- "sectors": []
+ "sectors": [
+  {"n":1,"name":"","end":{"x":-247.7,"z":-153.3}},
+  {"n":2,"name":"","end":{"x":86.5,"z":426.3}}
+ ]
 }
