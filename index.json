@@ -4,8 +4,8 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 65,
-  "points": 303263,
+  "surveyed": 66,
+  "points": 308609,
   "corners_labelled": 564,
   "corrected": 9
  },
@@ -93,7 +93,21 @@
    "type": "original",
    "reverse": true,
    "slug": "alsace-village-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/alsace-village-reverse.json",
+    "track": "Alsace - Village (Reverse)",
+    "points": 5346,
+    "manual_points": 5241,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 0,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-30T22:54:56.670008+00:00",
+    "bytes": 809662
+   }
   },
   {
    "official_id": "42ea84",
