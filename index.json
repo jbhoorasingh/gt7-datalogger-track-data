@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 68,
-  "points": 314474,
-  "corners_labelled": 600,
+  "surveyed": 69,
+  "points": 316827,
+  "corners_labelled": 608,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -332,7 +332,21 @@
    "type": "original",
    "reverse": true,
    "slug": "autodrome-lago-maggiore-east-end-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/autodrome-lago-maggiore-east-end-reverse.json",
+    "track": "Autodrome Lago Maggiore - East End (Reverse)",
+    "points": 2353,
+    "manual_points": 1766,
+    "elevation_pct": 100.0,
+    "runs": 4,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 8,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-01T13:24:55.748169+00:00",
+    "bytes": 372821
+   }
   },
   {
    "official_id": "46b3d9",
