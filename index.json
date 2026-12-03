@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 66,
-  "points": 308609,
-  "corners_labelled": 564,
+  "surveyed": 67,
+  "points": 312163,
+  "corners_labelled": 575,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -1625,7 +1625,21 @@
    "type": "original",
    "reverse": false,
    "slug": "lake-louise-long-track",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/lake-louise-long-track.json",
+    "track": "Lake Louise Long Track",
+    "points": 3554,
+    "manual_points": 3554,
+    "elevation_pct": 100.0,
+    "runs": 4,
+    "sources": 1,
+    "finish_crossings": 3,
+    "corners": 11,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-01T11:21:21.016984+00:00",
+    "bytes": 539371
+   }
   },
   {
    "official_id": "154e68",
