@@ -5,7 +5,7 @@
   "track": "Alsace - Village (Reverse)",
   "runs": 2,
   "source_runs": {"ee31b971390e":2},
-  "updated_at": "2026-11-30T22:54:56.670008+00:00",
+  "updated_at": "2026-12-01T11:28:48.479475+00:00",
   "official": {"track":"Alsace","layout":"Village","official_id":"ef9ee9","official_name":"Alsace - Village (Reverse)","turns":17,"length_m":5423,"reverse":true}
  },
  "edges": [
@@ -5360,7 +5360,25 @@
   {"x":796.885,"z":-772.551,"hx":-0.57386,"hz":0.81896,"lap":3},
   {"x":785.242,"z":-780.743,"hx":-0.57479,"hz":0.8183,"lap":4}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"Turn 1","direction":"L","apex":{"x":682.7,"z":-597.3},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"Turn 2","direction":"R","apex":{"x":637.6,"z":-534.9},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"Turn 3","direction":"L","apex":{"x":538.7,"z":-526.2},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"Turn 4","direction":"R","apex":{"x":448.5,"z":-422.1},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"Turn 5","direction":"L","apex":{"x":257.6,"z":-220.9},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"Turn 6","direction":"R","apex":{"x":111.9,"z":-24.7},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"Turn 7","direction":"L","apex":{"x":-113.9,"z":-45.5},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"Turn 8","direction":"R","apex":{"x":-56.6,"z":46.5},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"Turn 9","direction":"R","apex":{"x":-11.4,"z":417.7},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"Turn 10","direction":"L","apex":{"x":-28.7,"z":637.2},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"Turn 11","direction":"R","apex":{"x":226.3,"z":305.6},"entry":null,"exit":null,"note":""},
+  {"n":12,"name":"Turn 12","direction":"L","apex":{"x":450.2,"z":487.9},"entry":null,"exit":null,"note":""},
+  {"n":13,"name":"Turn 13","direction":"L","apex":{"x":687.9,"z":486.2},"entry":null,"exit":null,"note":""},
+  {"n":14,"name":"Turn 14","direction":"R","apex":{"x":703.5,"z":-21},"entry":null,"exit":null,"note":""},
+  {"n":15,"name":"Turn 15","direction":"L","apex":{"x":1015.1,"z":19.8},"entry":null,"exit":null,"note":""},
+  {"n":16,"name":"Turn 16","direction":"R","apex":{"x":880,"z":-275.9},"entry":null,"exit":null,"note":""},
+  {"n":17,"name":"Turn 17","direction":"L","apex":{"x":957.4,"z":-936},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
  "sectors": [
   {"n":1,"name":"","end":{"x":5.3,"z":354.3}},
