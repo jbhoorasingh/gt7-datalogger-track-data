@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 67,
-  "points": 312163,
-  "corners_labelled": 592,
+  "surveyed": 68,
+  "points": 314474,
+  "corners_labelled": 600,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -374,7 +374,21 @@
    "type": "original",
    "reverse": true,
    "slug": "autodrome-lago-maggiore-centre-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/autodrome-lago-maggiore-centre-reverse.json",
+    "track": "Autodrome Lago Maggiore - Centre (Reverse)",
+    "points": 2311,
+    "manual_points": 1958,
+    "elevation_pct": 100.0,
+    "runs": 3,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 8,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-01T12:28:53.656571+00:00",
+    "bytes": 358892
+   }
   },
   {
    "official_id": "e6817f",
