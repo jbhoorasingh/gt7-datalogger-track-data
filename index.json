@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 69,
-  "points": 316827,
-  "corners_labelled": 608,
+  "surveyed": 70,
+  "points": 327502,
+  "corners_labelled": 635,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -895,7 +895,21 @@
    "type": "original",
    "reverse": true,
    "slug": "circuit-de-sainte-croix-c-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/circuit-de-sainte-croix-c-reverse.json",
+    "track": "Circuit de Sainte-Croix - C (Reverse)",
+    "points": 10675,
+    "manual_points": 10401,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 27,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-02T23:12:18.133092+00:00",
+    "bytes": 1630177
+   }
   },
   {
    "official_id": "954433",
