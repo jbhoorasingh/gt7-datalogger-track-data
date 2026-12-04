@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 73,
-  "points": 351982,
-  "corners_labelled": 687,
+  "surveyed": 74,
+  "points": 356590,
+  "corners_labelled": 702,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -501,7 +501,21 @@
    "type": "real",
    "reverse": false,
    "slug": "aut-dromo-de-interlagos",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/aut-dromo-de-interlagos.json",
+    "track": "Autódromo de Interlagos",
+    "points": 4608,
+    "manual_points": 4505,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 1,
+    "corners": 15,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-26T15:52:11.643337+00:00",
+    "bytes": 700862
+   }
   },
   {
    "official_id": "890aef",
