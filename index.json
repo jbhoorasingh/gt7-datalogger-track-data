@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 75,
-  "points": 367604,
-  "corners_labelled": 734,
+  "surveyed": 77,
+  "points": 380477,
+  "corners_labelled": 749,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -965,7 +965,21 @@
    "type": "original",
    "reverse": true,
    "slug": "circuit-de-sainte-croix-a-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/circuit-de-sainte-croix-a-reverse.json",
+    "track": "Circuit de Sainte-Croix - A (Reverse)",
+    "points": 10423,
+    "manual_points": 7546,
+    "elevation_pct": 100.0,
+    "runs": 18,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 0,
+    "sections": 0,
+    "sectors": 0,
+    "updated_at": "2026-12-04T22:44:45.649677+00:00",
+    "bytes": 1631286
+   }
   },
   {
    "official_id": "c81c02",
@@ -1317,7 +1331,21 @@
    "type": "original",
    "reverse": false,
    "slug": "eiger-nordwand",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/eiger-nordwand.json",
+    "track": "Eiger Nordwand",
+    "points": 2450,
+    "manual_points": 2314,
+    "elevation_pct": 100.0,
+    "runs": 3,
+    "sources": 1,
+    "finish_crossings": 1,
+    "corners": 15,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-30T13:58:01.198896+00:00",
+    "bytes": 375110
+   }
   },
   {
    "official_id": "24f937",
