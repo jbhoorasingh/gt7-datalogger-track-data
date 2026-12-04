@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 74,
-  "points": 356590,
-  "corners_labelled": 702,
+  "surveyed": 75,
+  "points": 359245,
+  "corners_labelled": 716,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -2664,7 +2664,21 @@
    "type": "real",
    "reverse": false,
    "slug": "willow-springs-international-raceway-streets-of-willow-springs",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/willow-springs-international-raceway-streets-of-willow-springs.json",
+    "track": "Willow Springs International Raceway: Streets of Willow Springs",
+    "points": 2655,
+    "manual_points": 2609,
+    "elevation_pct": 100.0,
+    "runs": 10,
+    "sources": 1,
+    "finish_crossings": 1,
+    "corners": 14,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-26T11:49:55.915310+00:00",
+    "bytes": 403924
+   }
   },
   {
    "official_id": "9caea1",
