@@ -5,8 +5,8 @@
  "counts": {
   "configurations": 122,
   "surveyed": 75,
-  "points": 359245,
-  "corners_labelled": 716,
+  "points": 361984,
+  "corners_labelled": 734,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -1194,17 +1194,17 @@
     "file": "tracks/deep-forest-raceway.json",
     "corrections": "corrections/deep-forest-raceway.json",
     "track": "Deep Forest Raceway",
-    "points": 4414,
-    "manual_points": 1513,
-    "elevation_pct": 0.0,
-    "runs": 5,
-    "sources": 2,
+    "points": 7153,
+    "manual_points": 5043,
+    "elevation_pct": 58.7,
+    "runs": 8,
+    "sources": 3,
     "finish_crossings": 5,
-    "corners": 0,
+    "corners": 18,
     "sections": 0,
-    "sectors": 0,
-    "updated_at": "2026-09-15T22:22:01.809395+00:00",
-    "bytes": 681302
+    "sectors": 2,
+    "updated_at": "2026-11-24T11:06:57.213492+00:00",
+    "bytes": 1138735
    }
   },
   {
