@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 70,
-  "points": 327502,
-  "corners_labelled": 635,
+  "surveyed": 71,
+  "points": 338160,
+  "corners_labelled": 659,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -881,7 +881,21 @@
    "type": "original",
    "reverse": false,
    "slug": "circuit-de-sainte-croix-c",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/circuit-de-sainte-croix-c.json",
+    "track": "Circuit de Sainte-Croix - C",
+    "points": 10658,
+    "manual_points": 10392,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 24,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-03T01:04:09.669960+00:00",
+    "bytes": 1628189
+   }
   },
   {
    "official_id": "5c21c8",
