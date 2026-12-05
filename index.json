@@ -5,8 +5,8 @@
  "counts": {
   "configurations": 122,
   "surveyed": 78,
-  "points": 382893,
-  "corners_labelled": 764,
+  "points": 386067,
+  "corners_labelled": 775,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -2625,17 +2625,17 @@
    "bundle": {
     "file": "tracks/watkins-glen-short-course.json",
     "track": "Watkins Glen Short Course",
-    "points": 5480,
-    "manual_points": 2682,
+    "points": 8654,
+    "manual_points": 6531,
     "elevation_pct": 100.0,
-    "runs": 2,
+    "runs": 4,
     "sources": 1,
     "finish_crossings": 6,
-    "corners": 0,
+    "corners": 11,
     "sections": 0,
-    "sectors": 0,
-    "updated_at": "2026-11-10T15:53:21.031280+00:00",
-    "bytes": 850571
+    "sectors": 2,
+    "updated_at": "2026-11-21T22:36:35.190878+00:00",
+    "bytes": 1352707
    }
   },
   {
