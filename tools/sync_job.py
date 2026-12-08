@@ -264,6 +264,19 @@ class Service:
         page = self._request("GET", "/v1/coverage-decisions", params={"official_id": official_id, "limit": 200})
         return list(page.get("decisions", []))
 
+    def merge_approvals(self, official_id: str) -> list[dict[str, Any]]:
+        """The pull requests an administrator approved from the issue queue.
+
+        A service from before approvals were offered answers 404; that is no
+        approvals, not a failed run."""
+        try:
+            page = self._request("GET", "/v1/merge-approvals", params={"official_id": official_id, "limit": 200})
+        except ServiceError as error:
+            if error.status == 404:
+                return []
+            raise
+        return list(page.get("decisions", []))
+
     # -- reporting --
 
     def open_run(self) -> str:
@@ -1793,8 +1806,20 @@ def process_track(ctx: Context, official_id: str, uploads: list[dict[str, Any]])
     ctx.log(f"  pull request: {pr_url}" + ("" if clean else " (a check failed; left as a draft)"))
 
     auto_merge = bool(gate_settings.get("auto_merge", False))
+    # A person who compared the maps and pressed "Approve and merge" on the
+    # gate_failed issue has decided for these uploads what the gate could
+    # not. The approval holds for a merge made of the uploads it was given
+    # (the same rule as an accepted coverage loss), and it is the person's
+    # merge, so it does not wait on the auto-merge switch. The checks still
+    # have to pass: an approval of the map is not an approval of a bundle the
+    # validator refuses.
+    approved_at = ""
+    if ctx.report and not gate["pass"]:
+        approved_at = coverage_acceptance(ctx.service.merge_approvals(official_id), merged_ids)
+        if approved_at:
+            ctx.log(f"  approved for merge by the administrator at {approved_at}")
     status = "awaiting_review"
-    if gate["pass"] and clean and auto_merge:
+    if clean and ((gate["pass"] and auto_merge) or approved_at):
         if ctx.forge.merge(branch):
             status = "auto_merged"
             outcome.auto_merged = True

@@ -310,6 +310,12 @@ the gate, which will not auto-merge a pull request whose stored kinds changed
 without quorum. A metre where two manual kinds both reach quorum is a
 `quorum_conflict` for the administrator to settle.
 
+An administrator can also answer a declined pull request from the service's
+issue queue: **Approve and merge** on its `gate_failed` issue starts this job
+for that circuit, and the job merges the pull request even though the gate
+declined it, as long as the checks pass. The approval is of the uploads the
+pull request was made of; a later survey that joins it is asked about again.
+
 When a pull request is left waiting — the gate declined, or auto-merge is off
 — the job also hands the service what that pull request *would* publish: the
 same compiled document, with the finish crossings as they were recorded. The
