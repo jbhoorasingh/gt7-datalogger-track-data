@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 86,
-  "points": 430564,
-  "corners_labelled": 849,
+  "surveyed": 87,
+  "points": 433537,
+  "corners_labelled": 860,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -487,7 +487,21 @@
    "type": "real",
    "reverse": false,
    "slug": "autopolis-international-racing-course-short-course",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/autopolis-international-racing-course-short-course.json",
+    "track": "Autopolis International Racing Course - Short Course",
+    "points": 2973,
+    "manual_points": 2910,
+    "elevation_pct": 100.0,
+    "runs": 4,
+    "sources": 1,
+    "finish_crossings": 3,
+    "corners": 11,
+    "sections": 0,
+    "sectors": 0,
+    "updated_at": "2026-11-21T00:35:16.084108+00:00",
+    "bytes": 454170
+   }
   },
   {
    "official_id": "101516",

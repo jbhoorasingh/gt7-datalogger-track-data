@@ -3,14 +3,14 @@
  "version": 1,
  "counts": {
   "configurations": 122,
-  "with_signature": 81,
-  "from_survey": 62,
+  "with_signature": 82,
+  "from_survey": 63,
   "from_capture": 19,
   "with_path": 78,
   "with_reverse_twin": 36,
   "path_step_m": 20,
   "ambiguous": 15,
-  "flagged": 9,
+  "flagged": 10,
   "reverse_layouts": 36
  },
  "dropped_captures": [
@@ -3703,6 +3703,21 @@
    "reverse": null,
    "ambiguous_with": [],
    "flags": []
+  },
+  {
+   "official_id": "2c2c67",
+   "official_name": "Autopolis International Racing Course - Short Course",
+   "length_m": 3022.0,
+   "min_x": -375.7,
+   "max_x": 497.8,
+   "min_z": -202.5,
+   "max_z": 644.4,
+   "provenance": "survey",
+   "reverse": null,
+   "ambiguous_with": [],
+   "flags": [
+    "length_from_catalog"
+   ]
   },
   {
    "official_id": "101516",
