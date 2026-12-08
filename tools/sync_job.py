@@ -1771,6 +1771,13 @@ def process_track(ctx: Context, official_id: str, uploads: list[dict[str, Any]])
         outcome.action = "held"
         outcome.reason = summary
         _report(ctx, merged_ids, "held", f"held: {summary}")
+        if ctx.report:
+            # No pull request is opened for a held survey, but the person who
+            # answers the issue has to see what the map would become: the
+            # issue is "this would draw less border", and the answer is in
+            # the before and the after. So it goes to the service as a
+            # candidate with no pull request, as a waiting one does.
+            send_candidate(ctx, official_id, compiled_after, merged, "")
         return outcome
 
     if ctx.dry_run or ctx.git is None:

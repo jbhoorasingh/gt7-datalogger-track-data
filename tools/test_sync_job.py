@@ -39,6 +39,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 from typing import Any
 
@@ -1333,6 +1334,30 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("accepted by the administrator", layout["value"])
         # A first publication of the reverse layout: the perimeter rule applies.
         self.assertEqual(outcomes[0].gate["mode"], "first_publication")
+
+    def test_a_survey_held_for_lost_coverage_still_sends_its_map(self) -> None:
+        upload = survey_subset(self.existing, "feedbeef")
+        service = FakeService([upload_row("upl_1", DEEP_FOREST, "feedbeef", BOB)], {"upl_1": upload})
+        forge = FakeForge()
+        real = sync_job.evaluate_gate
+
+        def losing(inp: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
+            gate = real(inp, settings)
+            gate["failed"] = ["coverage_held"]
+            gate["pass"] = False
+            return gate
+
+        with mock.patch.object(sync_job, "evaluate_gate", losing):
+            ok, outcomes = run(self.context(service, forge))
+
+        self.assertTrue(ok, self.log.getvalue())
+        self.assertEqual(outcomes[0].action, "held")
+        self.assertEqual(forge.upserts, [])
+        self.assertEqual(service.issues[0]["type"], "coverage_regressed")
+        # No pull request, but the person answering the issue sees the map.
+        compiled, pr_url = service.candidates[DEEP_FOREST]
+        self.assertEqual(pr_url, "")
+        self.assertIn("borders", compiled)
 
     def mixed_upload(self) -> dict[str, Any]:
         """Deep Forest, and a second run five kilometres east of it."""
