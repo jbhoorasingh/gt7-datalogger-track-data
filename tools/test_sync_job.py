@@ -605,6 +605,7 @@ class FakeService:
         self.kind: list[dict[str, Any]] = []
         self.layout: list[dict[str, Any]] = []
         self.coverage: list[dict[str, Any]] = []
+        self.approvals: list[dict[str, Any]] = []
         self.waiting: list[dict[str, Any]] = []
         self.settled: list[tuple[str, str, str]] = []
         self.refuses_to_settle: set[str] = set()
@@ -661,6 +662,9 @@ class FakeService:
 
     def coverage_decisions(self, official_id: str) -> list[dict[str, Any]]:
         return [d for d in self.coverage if d["official_id"] == official_id]
+
+    def merge_approvals(self, official_id: str) -> list[dict[str, Any]]:
+        return [d for d in self.approvals if d["official_id"] == official_id]
 
     def open_run(self) -> str:
         self.runs.append({"id": "job_test", "open": True})
@@ -1187,6 +1191,40 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(facts["track_name"], "Deep Forest Raceway")
         self.assertEqual(facts["contributors"], 3)  # two unbound sources in the survey, plus Bob
         self.assertEqual(service.runs[-1]["auto_merged"], 1)
+
+    def test_a_pull_request_the_administrator_approved_is_merged_although_the_gate_declined(self) -> None:
+        upload = survey_subset(self.existing, "feedbeef")
+        service = FakeService([upload_row("upl_1", DEEP_FOREST, "feedbeef", BOB)], {"upl_1": upload})
+        service._policy["gate"]["min_finish_crossings"] = 99  # the gate declines
+        service._policy["gate"]["auto_merge"] = False  # and would not merge anyway
+        service.approvals.append({"official_id": DEEP_FOREST, "uploads": ["upl_1"],
+                                  "decided_at": "2026-12-08T14:30:00Z"})
+        forge = FakeForge(merges=True)
+        ok, outcomes = run(self.context(service, forge))
+
+        self.assertTrue(ok, self.log.getvalue())
+        self.assertEqual(outcomes[0].action, "merged", self.log.getvalue())
+        self.assertEqual(forge.merged, ["sync/deep-forest-raceway"])
+        self.assertEqual(service.merge_requests[0]["status"], "auto_merged")
+        self.assertEqual([s[:2] for s in service.statuses], [("upl_1", "merged")])
+        self.assertIn("approved for merge by the administrator", self.log.getvalue())
+        # Merged on a person's word: there is no new question to ask.
+        self.assertEqual([i for i in service.issues if i["type"] == "gate_failed"], [])
+
+    def test_an_approval_of_other_uploads_merges_nothing(self) -> None:
+        upload = survey_subset(self.existing, "feedbeef")
+        service = FakeService([upload_row("upl_1", DEEP_FOREST, "feedbeef", BOB)], {"upl_1": upload})
+        service._policy["gate"]["min_finish_crossings"] = 99
+        # Approved before upl_1 arrived: nobody has looked at this merge.
+        service.approvals.append({"official_id": DEEP_FOREST, "uploads": ["upl_0"],
+                                  "decided_at": "2026-12-01T00:00:00Z"})
+        forge = FakeForge(merges=True)
+        ok, outcomes = run(self.context(service, forge))
+
+        self.assertTrue(ok, self.log.getvalue())
+        self.assertEqual(forge.merged, [])
+        self.assertEqual(service.merge_requests[0]["status"], "awaiting_review")
+        self.assertEqual([i["type"] for i in service.issues], ["gate_failed"])
 
     def test_the_smoothing_switch_reaches_the_geometry_the_service_is_sent(self) -> None:
         if not sync_job.compiler_takes_smooth():
