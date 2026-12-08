@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 83,
-  "points": 414502,
-  "corners_labelled": 810,
+  "surveyed": 84,
+  "points": 418806,
+  "corners_labelled": 826,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -796,7 +796,21 @@
    "type": "real",
    "reverse": false,
    "slug": "circuit-gilles-villeneuve",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/circuit-gilles-villeneuve.json",
+    "track": "Circuit Gilles-Villeneuve",
+    "points": 4304,
+    "manual_points": 4203,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 1,
+    "corners": 16,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-28T23:01:36.568393+00:00",
+    "bytes": 652335
+   }
   },
   {
    "official_id": "a5d0f0",
