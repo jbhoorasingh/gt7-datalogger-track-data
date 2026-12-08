@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 80,
-  "points": 399597,
-  "corners_labelled": 775,
+  "surveyed": 81,
+  "points": 405238,
+  "corners_labelled": 792,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -2846,7 +2846,21 @@
    "type": "real",
    "reverse": false,
    "slug": "yas-marina-circuit",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/yas-marina-circuit.json",
+    "track": "Yas Marina Circuit",
+    "points": 5641,
+    "manual_points": 5133,
+    "elevation_pct": 100.0,
+    "runs": 3,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 17,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-08T13:24:05.950139+00:00",
+    "bytes": 869339
+   }
   }
  ]
 }
