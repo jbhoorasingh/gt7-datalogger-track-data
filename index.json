@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 85,
-  "points": 427274,
-  "corners_labelled": 839,
+  "surveyed": 86,
+  "points": 430564,
+  "corners_labelled": 849,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -557,7 +557,21 @@
    "type": "original",
    "reverse": true,
    "slug": "blue-moon-bay-speedway-infield-a-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/blue-moon-bay-speedway-infield-a-reverse.json",
+    "track": "Blue Moon Bay Speedway - Infield A (Reverse)",
+    "points": 3290,
+    "manual_points": 3232,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 1,
+    "corners": 10,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-13T12:57:43.170307+00:00",
+    "bytes": 490652
+   }
   },
   {
    "official_id": "6bf104",
