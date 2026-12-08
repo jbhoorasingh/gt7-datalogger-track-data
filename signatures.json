@@ -4028,9 +4028,9 @@
    "official_id": "6bf104",
    "official_name": "Blue Moon Bay Speedway",
    "length_m": 3236.0,
-   "min_x": -722.2,
+   "min_x": -722.3,
    "max_x": 620.1,
-   "min_z": -282.4,
+   "min_z": -282.5,
    "max_z": 371.6,
    "provenance": "survey",
    "path": [

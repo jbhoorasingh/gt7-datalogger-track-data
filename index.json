@@ -5,7 +5,7 @@
  "counts": {
   "configurations": 122,
   "surveyed": 84,
-  "points": 418806,
+  "points": 420379,
   "corners_labelled": 826,
   "corrected": 9
  },
@@ -574,8 +574,8 @@
    "bundle": {
     "file": "tracks/blue-moon-bay-speedway.json",
     "track": "Blue Moon Bay Speedway",
-    "points": 4779,
-    "manual_points": 4512,
+    "points": 6352,
+    "manual_points": 6087,
     "elevation_pct": 100.0,
     "runs": 7,
     "sources": 1,
@@ -583,8 +583,8 @@
     "corners": 3,
     "sections": 0,
     "sectors": 2,
-    "updated_at": "2026-11-13T11:39:23.748933+00:00",
-    "bytes": 712454
+    "updated_at": "2026-11-28T22:28:23.932234+00:00",
+    "bytes": 945328
    }
   },
   {
