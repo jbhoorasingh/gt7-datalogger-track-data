@@ -84,7 +84,15 @@ from sync_job import (  # noqa: E402
 ALICE, BOB, CAROL = "usr_alice", "usr_bob", "usr_carol"
 ACCOUNTS = {"aaaa11": ALICE, "aaaa22": ALICE, "bbbb11": BOB, "cccc11": CAROL}
 
-SURVEY = ROOT / "tracks" / "deep-forest-raceway.json"
+# A frozen copy of Deep Forest Raceway, not the live map in tracks/. The tests
+# below count its contributors and read its corners, and the live map changes
+# every time somebody's survey of it merges: on 2026-12-04 #167 added a
+# contributor and its corners, two expectations here broke, and the nightly
+# job stopped at this suite for four nights with surveys pending. This is the
+# map as it stood at 75aa64d, which the expectations were written against.
+# seed_tree() still puts it at tracks/deep-forest-raceway.json in the test
+# repository, so the job under test sees the same path it always did.
+SURVEY = ROOT / "tools" / "fixtures" / "deep-forest-raceway.json"
 DEEP_FOREST = "0457d4"
 DEEP_FOREST_REVERSE = "f3e708"
 WATKINS_GLEN = ROOT / "tracks" / "watkins-glen-long-course.json"
@@ -911,6 +919,7 @@ def seed_tree(root: Path) -> None:
     for script in ROOT.glob("tools/*.py"):
         shutil.copy(script, root / "tools" / script.name)
     (root / "tracks").mkdir()
+    # The frozen survey, under the name the live one has: see SURVEY.
     shutil.copy(SURVEY, root / "tracks" / SURVEY.name)
 
 
