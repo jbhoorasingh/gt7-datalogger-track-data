@@ -4,8 +4,8 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 79,
-  "points": 395364,
+  "surveyed": 80,
+  "points": 399597,
   "corners_labelled": 775,
   "corrected": 9
  },
@@ -2102,7 +2102,21 @@
    "type": "real",
    "reverse": false,
    "slug": "red-bull-ring",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/red-bull-ring.json",
+    "track": "Red Bull Ring",
+    "points": 4233,
+    "manual_points": 4164,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 0,
+    "sections": 0,
+    "sectors": 0,
+    "updated_at": "2026-12-05T23:51:53.339621+00:00",
+    "bytes": 640778
+   }
   },
   {
    "official_id": "c7e77c",
