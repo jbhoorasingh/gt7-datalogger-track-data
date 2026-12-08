@@ -971,14 +971,14 @@
     "points": 10423,
     "manual_points": 7546,
     "elevation_pct": 100.0,
-    "runs": 18,
+    "runs": 20,
     "sources": 1,
     "finish_crossings": 2,
     "corners": 0,
     "sections": 0,
-    "sectors": 0,
-    "updated_at": "2026-12-04T22:44:45.649677+00:00",
-    "bytes": 1631286
+    "sectors": 2,
+    "updated_at": "2026-12-07T22:52:57.748649+00:00",
+    "bytes": 1631386
    }
   },
   {
