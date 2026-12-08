@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 84,
-  "points": 420379,
-  "corners_labelled": 826,
+  "surveyed": 85,
+  "points": 427274,
+  "corners_labelled": 839,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -2438,7 +2438,21 @@
    "type": "original",
    "reverse": false,
    "slug": "tokyo-expressway-east-clockwise",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/tokyo-expressway-east-clockwise.json",
+    "track": "Tokyo Expressway - East Clockwise",
+    "points": 6895,
+    "manual_points": 6875,
+    "elevation_pct": 100.0,
+    "runs": 4,
+    "sources": 1,
+    "finish_crossings": 4,
+    "corners": 13,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-12T17:19:22.376600+00:00",
+    "bytes": 1041963
+   }
   },
   {
    "official_id": "fd9a21",
