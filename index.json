@@ -5,7 +5,7 @@
  "counts": {
   "configurations": 122,
   "surveyed": 87,
-  "points": 433537,
+  "points": 433565,
   "corners_labelled": 860,
   "corrected": 9
  },
@@ -363,17 +363,17 @@
    "bundle": {
     "file": "tracks/autodrome-lago-maggiore-centre.json",
     "track": "Autodrome Lago Maggiore - Centre",
-    "points": 4651,
+    "points": 4679,
     "manual_points": 1791,
-    "elevation_pct": 3.8,
-    "runs": 9,
-    "sources": 2,
-    "finish_crossings": 12,
+    "elevation_pct": 6.0,
+    "runs": 10,
+    "sources": 3,
+    "finish_crossings": 13,
     "corners": 7,
     "sections": 0,
-    "sectors": 0,
-    "updated_at": "2026-09-15T22:21:59.530301+00:00",
-    "bytes": 857961
+    "sectors": 3,
+    "updated_at": "2026-11-11T11:24:26.412383+00:00",
+    "bytes": 865163
    }
   },
   {
