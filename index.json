@@ -5,8 +5,8 @@
  "counts": {
   "configurations": 122,
   "surveyed": 87,
-  "points": 433565,
-  "corners_labelled": 860,
+  "points": 436511,
+  "corners_labelled": 877,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -1348,17 +1348,17 @@
    "bundle": {
     "file": "tracks/dragon-trail-gardens.json",
     "track": "Dragon Trail - Gardens",
-    "points": 4905,
-    "manual_points": 1257,
+    "points": 7851,
+    "manual_points": 4973,
     "elevation_pct": 100.0,
-    "runs": 2,
-    "sources": 1,
+    "runs": 5,
+    "sources": 2,
     "finish_crossings": 12,
-    "corners": 0,
+    "corners": 17,
     "sections": 0,
-    "sectors": 0,
-    "updated_at": "2026-09-15T22:22:02.030318+00:00",
-    "bytes": 779333
+    "sectors": 2,
+    "updated_at": "2026-11-11T17:05:42.094980+00:00",
+    "bytes": 1264881
    }
   },
   {

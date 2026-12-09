@@ -8352,9 +8352,9 @@
    "official_name": "Dragon Trail - Gardens",
    "length_m": 4294.0,
    "min_x": -901.1,
-   "max_x": -362.3,
-   "min_z": -482.6,
-   "max_z": 595.7,
+   "max_x": -362.0,
+   "min_z": -483.1,
+   "max_z": 595.8,
    "provenance": "survey",
    "path": [
     [-428, -28],
