@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 87,
-  "points": 461779,
-  "corners_labelled": 877,
+  "surveyed": 88,
+  "points": 464647,
+  "corners_labelled": 880,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -1905,7 +1905,21 @@
    "type": "original",
    "reverse": true,
    "slug": "lake-louise-tri-oval-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/lake-louise-tri-oval-reverse.json",
+    "track": "Lake Louise Tri-Oval Reverse",
+    "points": 2868,
+    "manual_points": 2868,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 1,
+    "corners": 3,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-11-22T21:41:00.952139+00:00",
+    "bytes": 434237
+   }
   },
   {
    "official_id": "26e1df",
