@@ -5,7 +5,7 @@
  "counts": {
   "configurations": 122,
   "surveyed": 89,
-  "points": 479450,
+  "points": 480272,
   "corners_labelled": 880,
   "corrected": 9
  },
@@ -1122,17 +1122,17 @@
    "bundle": {
     "file": "tracks/circuit-de-spa-francorchamps.json",
     "track": "Circuit de Spa-Francorchamps",
-    "points": 12946,
+    "points": 13768,
     "manual_points": 12273,
     "elevation_pct": 100.0,
-    "runs": 3,
-    "sources": 2,
-    "finish_crossings": 3,
+    "runs": 4,
+    "sources": 3,
+    "finish_crossings": 4,
     "corners": 19,
     "sections": 1,
     "sectors": 2,
-    "updated_at": "2026-11-24T10:17:27.242874+00:00",
-    "bytes": 2039100
+    "updated_at": "2026-12-06T19:54:37.521586+00:00",
+    "bytes": 2183826
    }
   },
   {
