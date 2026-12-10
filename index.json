@@ -4,8 +4,8 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 122,
-  "surveyed": 88,
-  "points": 466337,
+  "surveyed": 89,
+  "points": 479450,
   "corners_labelled": 880,
   "corrected": 9
  },
@@ -51,7 +51,21 @@
    "type": "real",
    "reverse": false,
    "slug": "24-heures-du-mans-racing-circuit-no-chicane",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/24-heures-du-mans-racing-circuit-no-chicane.json",
+    "track": "24 Heures du Mans Racing Circuit No Chicane",
+    "points": 13113,
+    "manual_points": 13027,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 0,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-09T22:32:12.629640+00:00",
+    "bytes": 1998831
+   }
   },
   {
    "official_id": "81f860",
