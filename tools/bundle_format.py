@@ -116,6 +116,60 @@ def resolve_kind(votes: dict[str, dict[str, list[int]]]) -> str:
     return "auto"  # unreachable for well-formed records; never crash a load
 
 
+# A re-drive of mapped ground almost never lands in the same 1 m cell: on the
+# sync pull requests for Interlagos and Barcelona Rallycross the new records
+# sat a median 0.9-1.0 m beside the published ones. Kept as records, two
+# parallel lines a metre apart make the compiler's walk zigzag between them
+# and break, so a merge that added only evidence published MORE gaps (the
+# Interlagos left border went from none to four). So a new record that sits
+# beside an existing one of the same side, level, heading and kind is the
+# same border seen again, and is merged as votes on that record instead.
+#
+# Only BESIDE (at least FOLD_ASIDE_M across the existing record's heading): a
+# record in line with it is the border continuing. Only the same kind: an
+# edge line a metre from a run-off line is two real features, and folding one
+# into the other would relabel it. Re-merging the seven open sync pull
+# requests of 2026-12-14 this way: compiled gaps 23 -> 7, no kind change on a
+# published record that the merge did not already make. Bundles already on
+# main are untouched: the rule only decides what a merge adds.
+FOLD_RADIUS_M = 1.5
+FOLD_ASIDE_M = 0.5
+FOLD_MIN_HEADING_DOT = 0.9  # ~25 degrees, sign-free: borders carry both directions
+
+
+def _fold_cell(e: dict[str, Any]) -> tuple[str, int, int]:
+    return (e["side"], math.floor(e["x"] / FOLD_RADIUS_M), math.floor(e["z"] / FOLD_RADIUS_M))
+
+
+def _beside(held: dict[str, Any], e: dict[str, Any]) -> bool:
+    """Whether `e` is the border `held` marks, re-driven a little to one side."""
+    # The kind as voted, not only as resolved: a held record's resolved kind
+    # can move as votes land on it, and a re-merge of the same upload must
+    # still find it, or merging twice would not be a no-op.
+    if held["side"] != e["side"] or (held["kind"] != e["kind"] and e["kind"] not in held["votes"]):
+        return False
+    dx, dz = e["x"] - held["x"], e["z"] - held["z"]
+    if math.hypot(dx, dz) > FOLD_RADIUS_M or not same_level(held, e):
+        return False
+    hn = math.hypot(held["hx"], held["hz"])
+    en = math.hypot(e["hx"], e["hz"])
+    if hn < 1e-6 or en < 1e-6:
+        return False
+    if abs(held["hx"] * e["hx"] + held["hz"] * e["hz"]) / (hn * en) < FOLD_MIN_HEADING_DOT:
+        return False
+    return abs(dx * held["hz"] - dz * held["hx"]) / hn >= FOLD_ASIDE_M
+
+
+def _merge_votes(cur: dict[str, Any], e: dict[str, Any]) -> None:
+    for kind, sources in e["votes"].items():
+        held = cur["votes"].setdefault(kind, {})
+        for source, entry in sources.items():
+            prior = held.get(source)
+            if prior is None or (entry[1], entry[0]) > (prior[1], prior[0]):
+                held[source] = list(entry)
+    cur["kind"] = resolve_kind(cur["votes"])
+
+
 def merge_edges(
     existing: list[dict[str, Any]], new: list[dict[str, Any]]
 ) -> list[dict[str, Any]]:
@@ -131,22 +185,35 @@ def merge_edges(
     cell has not seen becomes a second record beside the first rather than a
     vote on it, so the road under a bridge keeps its own border.
 
+    A new record beside an existing one of the same kind (see FOLD_RADIUS_M)
+    is merged as votes on it rather than kept: the first line recorded keeps
+    its position, and the re-drive still counts as corroboration.
+
     Records in `existing` are mutated; records copied out of `new` are never
     aliased.
     """
     merged = list(existing)
     index: dict[tuple[int, int, str], list[dict[str, Any]]] = {}
+    near: dict[tuple[str, int, int], list[dict[str, Any]]] = {}
     for e in existing:
         index.setdefault(edge_key(e), []).append(e)
+        near.setdefault(_fold_cell(e), []).append(e)
     for e in new:
         cell = index.setdefault(edge_key(e), [])
         cur = next((c for c in cell if same_level(c, e)), None)
         if cur is None:
+            side, cx, cz = _fold_cell(e)
+            cur = next((h for gx in (cx - 1, cx, cx + 1) for gz in (cz - 1, cz, cz + 1)
+                        for h in near.get((side, gx, gz), ()) if _beside(h, e)), None)
+            if cur is not None:
+                _merge_votes(cur, e)
+                continue
             if len(merged) >= MAX_POINTS:
                 continue
             copy = {**e, "votes": {kind: {src: list(v) for src, v in sources.items()}
                                    for kind, sources in e["votes"].items()}}
             cell.append(copy)
+            near.setdefault(_fold_cell(copy), []).append(copy)
             merged.append(copy)
             continue
         # Elevation backfill: a metre first mapped before v3 has no `y`, and
@@ -154,13 +221,7 @@ def merge_edges(
         # first-seen, but a null is not a measurement to defend.
         if cur.get("y") is None and e.get("y") is not None:
             cur["y"] = e["y"]
-        for kind, sources in e["votes"].items():
-            held = cur["votes"].setdefault(kind, {})
-            for source, entry in sources.items():
-                prior = held.get(source)
-                if prior is None or (entry[1], entry[0]) > (prior[1], prior[0]):
-                    held[source] = list(entry)
-        cur["kind"] = resolve_kind(cur["votes"])
+        _merge_votes(cur, e)
     return merged
 
 

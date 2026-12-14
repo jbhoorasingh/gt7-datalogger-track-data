@@ -83,5 +83,48 @@ class SectorTests(unittest.TestCase):
         self.assertIn('"sectors": []', canonical.dumps(bundle()))
 
 
+def rec(x, z, kind="edge", side="L", hx=1.0, hz=0.0, y=None, source="f00d0000cafe", run=1):
+    return {"x": x, "z": z, "y": y, "hx": hx, "hz": hz, "side": side, "kind": kind,
+            "run": run, "tw": None, "votes": {kind: {source: [1, run]}}}
+
+
+class FoldParallelLineTests(unittest.TestCase):
+    """A re-drive a metre beside a mapped border is votes, not a second line."""
+
+    def merge(self, *new):
+        existing = [rec(float(i), 0.0, source=SOURCE) for i in range(10)]
+        return bundle_format.merge_edges(existing, list(new))
+
+    def test_beside_same_kind_folds_into_votes(self):
+        merged = self.merge(rec(4.2, 1.0))
+        self.assertEqual(len(merged), 10)
+        held = next(e for e in merged if e["x"] == 4.0)
+        self.assertEqual(set(held["votes"]["edge"]), {SOURCE, "f00d0000cafe"})
+
+    def test_in_line_continuation_is_kept(self):
+        self.assertEqual(len(self.merge(rec(10.0, 0.2), rec(11.0, 0.2))), 12)
+
+    def test_other_kind_is_kept(self):
+        self.assertEqual(len(self.merge(rec(4.2, 1.0, kind="runoff"))), 11)
+
+    def test_other_side_level_heading_and_distance_are_kept(self):
+        for e in (rec(4.2, 1.0, side="R"),
+                  rec(4.2, 1.0, hx=0.0, hz=1.0),
+                  rec(4.2, 2.0)):
+            with self.subTest(e=e):
+                self.assertEqual(len(self.merge(e)), 11)
+        existing = [rec(float(i), 0.0, y=0.0, source=SOURCE) for i in range(10)]
+        self.assertEqual(len(bundle_format.merge_edges(existing, [rec(4.2, 1.0, y=6.0)])), 11)
+
+    def test_opposite_direction_folds(self):
+        self.assertEqual(len(self.merge(rec(4.2, 1.0, hx=-1.0))), 10)
+
+    def test_merging_twice_is_a_no_op(self):
+        new = [rec(float(i) + 0.3, 1.0) for i in range(10)] + [rec(12.0, 0.0)]
+        once = bundle_format.merge_edges([rec(float(i), 0.0, source=SOURCE) for i in range(10)], new)
+        twice = bundle_format.merge_edges(copy.deepcopy(once), copy.deepcopy(new))
+        self.assertEqual(once, twice)
+
+
 if __name__ == "__main__":
     unittest.main()
