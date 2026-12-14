@@ -3,9 +3,9 @@
  "version": 5,
  "meta": {
   "track": "Willow Springs International Raceway: Horse Thief Mile",
-  "runs": 1,
-  "source_runs": {"88fcdd09894f":1},
-  "updated_at": "2026-09-23T09:19:44.248077+00:00",
+  "runs": 2,
+  "source_runs": {"2c3d5851f417":1,"88fcdd09894f":1},
+  "updated_at": "2026-12-12T10:23:29.175418+00:00",
   "official": {"track":"Willow Springs International Raceway","layout":"Horse Thief Mile","official_id":"38d7ae","official_name":"Willow Springs International Raceway: Horse Thief Mile","turns":11,"length_m":1624,"reverse":false}
  },
  "edges": [
@@ -854,11 +854,22 @@
   {"x":64.367,"z":-224.863,"y":-1.005,"hx":-0.9175,"hz":0.39773,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.174},
   {"x":64.49,"z":-357.317,"y":7.237,"hx":0.08957,"hz":-0.99598,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.174},
   {"x":64.492,"z":-482.974,"y":10.747,"hx":-0.72481,"hz":-0.68895,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.115},
+  {"x":64.546,"z":-364.693,"y":8.174,"hx":-0.35537,"hz":-0.93472,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
   {"x":64.566,"z":-359.462,"y":7.406,"hx":-0.08222,"hz":-0.99661,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.174},
   {"x":64.733,"z":-482.651,"y":10.706,"hx":-0.71675,"hz":-0.69733,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.149},
   {"x":64.819,"z":-429.075,"y":11.058,"hx":0.97733,"hz":0.2117,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.174},
+  {"x":64.828,"z":-363.74,"y":7.826,"hx":-0.21323,"hz":-0.977,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.134,"z":-362.326,"y":7.802,"hx":-0.20254,"hz":-0.97927,"side":"L","kind":"straddle","votes":{"straddle":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
   {"x":65.198,"z":-482.389,"y":10.657,"hx":-0.71532,"hz":-0.69879,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.174},
   {"x":65.23,"z":-543.619,"y":16.178,"hx":0.99718,"hz":-0.07507,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.174},
+  {"x":65.241,"z":-354.31,"y":7.26,"hx":0.13325,"hz":-0.99108,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.351,"z":-354.846,"y":7.293,"hx":0.10011,"hz":-0.99498,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.447,"z":-360.277,"y":7.614,"hx":-0.12061,"hz":-0.9927,"side":"L","kind":"straddle","votes":{"straddle":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.468,"z":-355.856,"y":7.211,"hx":0.17368,"hz":-0.9848,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]},"straddle":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.535,"z":-356.393,"y":7.244,"hx":0.1491,"hz":-0.98882,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.55,"z":-359.367,"y":7.437,"hx":-0.02425,"hz":-0.99971,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.597,"z":-357.483,"y":7.31,"hx":0.0837,"hz":-0.99649,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
+  {"x":65.613,"z":-358.02,"y":7.344,"hx":0.05834,"hz":-0.9983,"side":"L","kind":"auto","votes":{"auto":{"2c3d5851f417":[1,1]},"straddle":{"2c3d5851f417":[1,1]}},"run":1,"tw":1.471},
   {"x":65.961,"z":-481.561,"y":10.546,"hx":-0.70632,"hz":-0.7079,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.115},
   {"x":66.22,"z":-225.046,"y":-1.054,"hx":-0.93834,"hz":0.34571,"side":"L","kind":"runoff","votes":{"runoff":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.145},
   {"x":66.221,"z":-481.242,"y":10.5,"hx":-0.7292,"hz":-0.68431,"side":"L","kind":"straddle","votes":{"straddle":{"88fcdd09894f":[1,1]}},"run":1,"tw":1.149},
@@ -2037,9 +2048,26 @@
  ],
  "finish_crossings": [
   {"x":179.314,"z":-341.311,"hx":-0.61154,"hz":0.79121,"lap":2},
-  {"x":141.444,"z":-345.824,"hx":-0.20897,"hz":0.97792,"lap":5}
+  {"x":141.444,"z":-345.824,"hx":-0.20897,"hz":0.97792,"lap":5},
+  {"x":139.45,"z":-345.84,"hx":-0.1851,"hz":0.98272,"lap":2},
+  {"x":141.746,"z":-345.767,"hx":-0.25421,"hz":0.96715,"lap":3}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"Turn 1","direction":"R","apex":{"x":84.9,"z":-255.3},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"Turn 2","direction":"R","apex":{"x":-72.8,"z":-244},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"Turn 3","direction":"R","apex":{"x":-174.7,"z":-480.5},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"Turn 4","direction":"L","apex":{"x":-91.3,"z":-388.5},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"Turn 5","direction":"L","apex":{"x":61,"z":-355.4},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"Turn 6","direction":"R","apex":{"x":-42.7,"z":-464.8},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"Turn 7","direction":"L","apex":{"x":85.9,"z":-440.8},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"Turn 8","direction":"R","apex":{"x":58.6,"z":-525.3},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"Turn 9","direction":"L","apex":{"x":107.7,"z":-513.2},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"Turn 10","direction":"R","apex":{"x":158.4,"z":-455},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"Turn 11","direction":"L","apex":{"x":148.3,"z":-383},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
- "sectors": []
+ "sectors": [
+  {"n":1,"name":"","end":{"x":-181.8,"z":-459.5}},
+  {"n":2,"name":"","end":{"x":-49.2,"z":-463.9}}
+ ]
 }
