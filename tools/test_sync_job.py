@@ -58,6 +58,7 @@ except ImportError:
     HAVE_COMPILER = False
 
 import build_signatures  # noqa: E402
+import bundle_format  # noqa: E402
 import corrections  # noqa: E402
 import sync_job  # noqa: E402
 from sync_job import (  # noqa: E402
@@ -1546,9 +1547,14 @@ class EndToEndTests(unittest.TestCase):
         self.assertTrue(derived_files_are_current(self.origin))
         index = json.loads(self.origin_has("main", "index.json"))
         row = next(c for c in index["configurations"] if c["official_id"] == DEEP_FOREST)
-        self.assertEqual(row["bundle"]["points"], len(self.existing["edges"]))
-        self.assertEqual(index["counts"]["points"],
-                         len(self.existing["edges"]) + len(with_holes(tsukuba)["edges"]))
+        # Not every record put back is a record of its own: one that sits beside
+        # a held one is merged as votes on it (bundle_format.FOLD_RADIUS_M).
+        holed = with_holes(self.existing)["edges"]
+        whole = len(bundle_format.merge_edges(
+            copy.deepcopy(holed), survey_subset(self.existing, "feedbeef", every=1)["edges"]))
+        self.assertGreater(whole, len(holed))
+        self.assertEqual(row["bundle"]["points"], whole)
+        self.assertEqual(index["counts"]["points"], whole + len(with_holes(tsukuba)["edges"]))
 
     def test_the_pack_and_the_site_are_asked_for_once_main_holds_its_rebuilt_files(self) -> None:
         upload = survey_subset(self.existing, "feedbeef")
