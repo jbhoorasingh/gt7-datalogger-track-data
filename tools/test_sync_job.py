@@ -667,8 +667,8 @@ class FakeService:
     def merge_approvals(self, official_id: str) -> list[dict[str, Any]]:
         return [d for d in self.approvals if d["official_id"] == official_id]
 
-    def open_run(self) -> str:
-        self.runs.append({"id": "job_test", "open": True})
+    def open_run(self, scope: str = "") -> str:
+        self.runs.append({"id": "job_test", "open": True, "scope": scope})
         return "job_test"
 
     def close_run(self, run_id: str, ok: bool, counters: dict[str, int], detail: dict[str, Any]) -> None:
@@ -2391,6 +2391,25 @@ class ContractTests(unittest.TestCase):
         self.assertIn(issue["outcome"], ("raised", "already_open", "suppressed"))
         self.service.close_run(run_id, True, {"tracks_touched": 1, "prs_opened": 1, "auto_merged": 0,
                                               "awaiting_review": 1, "issues_raised": 1}, {"scope": "sync-test"})
+
+
+
+class ActionsRunTests(unittest.TestCase):
+    """The run reports which Actions run it is, so the service can link them."""
+
+    def test_names_the_run_inside_actions(self) -> None:
+        env = {"GITHUB_RUN_ID": "42", "GITHUB_REPOSITORY": "owner/repo",
+               "GITHUB_SERVER_URL": "https://github.com", "GITHUB_EVENT_NAME": "workflow_dispatch"}
+        with mock.patch.dict(os.environ, env):
+            self.assertEqual(sync_job.actions_run(), {
+                "github_run_id": "42",
+                "github_run_url": "https://github.com/owner/repo/actions/runs/42",
+                "github_event": "workflow_dispatch",
+            })
+
+    def test_says_nothing_outside_actions(self) -> None:
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(sync_job.actions_run(), {})
 
 
 if __name__ == "__main__":

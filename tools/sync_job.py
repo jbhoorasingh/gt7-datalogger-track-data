@@ -168,6 +168,21 @@ def now_iso() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def actions_run() -> dict[str, str]:
+    """Which GitHub Actions run this is, so the service's Jobs screen can link
+    the run it was told about to the run GitHub shows. Empty outside Actions."""
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    if not run_id:
+        return {}
+    server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    return {
+        "github_run_id": run_id,
+        "github_run_url": f"{server}/{repository}/actions/runs/{run_id}" if repository else "",
+        "github_event": os.environ.get("GITHUB_EVENT_NAME", ""),
+    }
+
+
 # ── the service, as the job talks to it ────────────────────────────────────
 
 
@@ -279,13 +294,15 @@ class Service:
 
     # -- reporting --
 
-    def open_run(self) -> str:
-        reply = self._request("POST", "/v1/job/runs", body={"started_at": now_iso()})
+    def open_run(self, scope: str = "") -> str:
+        reply = self._request("POST", "/v1/job/runs",
+                              body={"started_at": now_iso(), "detail": {"scope": scope or "all", **actions_run()}})
         return str(reply["run"]["id"])
 
     def close_run(self, run_id: str, ok: bool, counters: dict[str, int], detail: dict[str, Any]) -> None:
         self._request("POST", "/v1/job/runs",
-                      body={"id": run_id, "finished_at": now_iso(), "ok": ok, **counters, "detail": detail})
+                      body={"id": run_id, "finished_at": now_iso(), "ok": ok, **counters,
+                            "detail": {**actions_run(), **detail}})
 
     def report_status(self, upload_id: str, status: str, reason: str = "", pr_url: str = "") -> None:
         body: dict[str, Any] = {"status": status, "reason": reason[:500]}
@@ -2233,7 +2250,7 @@ def run(ctx: Context, official_id: str = "") -> tuple[bool, list[Outcome]]:
 
     run_id = ""
     if ctx.report and not ctx.dry_run:
-        run_id = ctx.service.open_run()
+        run_id = ctx.service.open_run(official_id)
     ctx.run_id = run_id
 
     # Before any circuit. A merge may have reached main without its derived
