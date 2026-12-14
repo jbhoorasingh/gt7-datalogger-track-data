@@ -2215,7 +2215,7 @@ class EditEndToEndTests(unittest.TestCase):
         ok, _ = run(self.context(service, FakeForge()))
 
         self.assertTrue(ok, self.log.getvalue())
-        self.assertEqual(service.runs[0], {"id": "job_test", "open": True})
+        self.assertEqual(service.runs[0], {"id": "job_test", "open": True, "scope": ""})
         self.assertEqual([(m["branch"], m["job_run_id"]) for m in service.merge_requests],
                          [("sync/deep-forest-raceway", "job_test"), ("edit/deep-forest-raceway", "job_test")])
 
