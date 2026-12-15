@@ -5,7 +5,7 @@
   "track": "Circuit de Sainte-Croix - A",
   "runs": 2,
   "source_runs": {"b0b61ba4c845":2},
-  "updated_at": "2026-12-05T22:50:18.282412+00:00",
+  "updated_at": "2026-12-15T11:52:49.874358+00:00",
   "official": {"track":"Circuit de Sainte-Croix","layout":"Layout A","official_id":"954433","official_name":"Circuit de Sainte-Croix - A","turns":19,"length_m":9477,"reverse":false}
  },
  "edges": [
@@ -9311,7 +9311,29 @@
   {"x":-670.649,"z":-602.259,"hx":0.60025,"hz":-0.79982,"lap":3},
   {"x":-682.183,"z":-610.918,"hx":0.60254,"hz":-0.79809,"lap":4}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"Turn 1","direction":"R","apex":{"x":-362.7,"z":-950.3},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"Turn 2","direction":"R","apex":{"x":-15.8,"z":-607.4},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"Turn 3","direction":"L","apex":{"x":24.9,"z":-371.4},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"Turn 4","direction":"L","apex":{"x":256.2,"z":-385.4},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"Turn 5","direction":"L","apex":{"x":251.7,"z":-619.2},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"Turn 6","direction":"R","apex":{"x":64,"z":-820.4},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"Turn 7","direction":"R","apex":{"x":206.9,"z":-1001.2},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"Turn 8","direction":"L","apex":{"x":707.6,"z":-681.3},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"Turn 9","direction":"L","apex":{"x":788.8,"z":-843.5},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"Turn 10","direction":"R","apex":{"x":623.4,"z":-1087.1},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"Turn 11","direction":"R","apex":{"x":917.3,"z":-1293.5},"entry":null,"exit":null,"note":""},
+  {"n":12,"name":"Turn 12","direction":"L","apex":{"x":976.1,"z":-98.9},"entry":null,"exit":null,"note":""},
+  {"n":13,"name":"Turn 13","direction":"R","apex":{"x":1023.7,"z":36.8},"entry":null,"exit":null,"note":""},
+  {"n":14,"name":"Turn 14","direction":"R","apex":{"x":1017.7,"z":330},"entry":null,"exit":null,"note":""},
+  {"n":15,"name":"Turn 15","direction":"L","apex":{"x":728.6,"z":124},"entry":null,"exit":null,"note":""},
+  {"n":16,"name":"Turn 16","direction":"R","apex":{"x":97.7,"z":755.1},"entry":null,"exit":null,"note":""},
+  {"n":17,"name":"Turn 17","direction":"L","apex":{"x":11.8,"z":762.1},"entry":null,"exit":null,"note":""},
+  {"n":18,"name":"Turn 18","direction":"R","apex":{"x":-172.4,"z":898},"entry":null,"exit":null,"note":""},
+  {"n":19,"name":"Turn 19","direction":"R","apex":{"x":-485.9,"z":738.8},"entry":null,"exit":null,"note":""},
+  {"n":20,"name":"Turn 20","direction":"L","apex":{"x":-345.8,"z":375.4},"entry":null,"exit":null,"note":""},
+  {"n":21,"name":"Turn 21","direction":"R","apex":{"x":-931.9,"z":-223.3},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
  "sectors": [
   {"n":1,"name":"","end":{"x":796.9,"z":-860.9}},
