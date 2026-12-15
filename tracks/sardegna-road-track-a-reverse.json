@@ -5,7 +5,7 @@
   "track": "Sardegna - Road Track - A (Reverse)",
   "runs": 2,
   "source_runs": {"b0b61ba4c845":2},
-  "updated_at": "2026-12-07T22:43:22.283129+00:00",
+  "updated_at": "2026-12-14T22:55:53.579526+00:00",
   "official": {"track":"Sardegna - Road Track","layout":"Layout A","official_id":"630793","official_name":"Sardegna - Road Track - A (Reverse)","turns":15,"length_m":5113,"reverse":true}
  },
  "edges": [
@@ -5112,7 +5112,23 @@
   {"x":-400.821,"z":206.473,"hx":0.13819,"hz":-0.99041,"lap":3},
   {"x":-386.755,"z":208.446,"hx":0.14697,"hz":-0.98914,"lap":4}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"Turn 1","direction":"L","apex":{"x":-356.7,"z":-278.2},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"Turn 2","direction":"R","apex":{"x":-623,"z":-639.7},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"Turn 3","direction":"R","apex":{"x":-250.1,"z":-739.5},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"Turn 4","direction":"L","apex":{"x":-120.6,"z":-718.4},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"Turn 5","direction":"L","apex":{"x":62.8,"z":-706},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"Turn 6","direction":"L","apex":{"x":268.8,"z":-758.7},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"Turn 7","direction":"R","apex":{"x":364.8,"z":-767.3},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"Turn 8","direction":"R","apex":{"x":483.6,"z":-444.4},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"Turn 9","direction":"L","apex":{"x":506.3,"z":29.1},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"Turn 10","direction":"R","apex":{"x":601.9,"z":254.3},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"Turn 11","direction":"L","apex":{"x":193.2,"z":443.6},"entry":null,"exit":null,"note":""},
+  {"n":12,"name":"Turn 12","direction":"R","apex":{"x":154.8,"z":541.4},"entry":null,"exit":null,"note":""},
+  {"n":13,"name":"Turn 13","direction":"R","apex":{"x":-179.1,"z":770.2},"entry":null,"exit":null,"note":""},
+  {"n":14,"name":"Turn 14","direction":"L","apex":{"x":-285.6,"z":787.7},"entry":null,"exit":null,"note":""},
+  {"n":15,"name":"Turn 15","direction":"R","apex":{"x":-412.5,"z":776},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
  "sectors": [
   {"n":1,"name":"","end":{"x":46.7,"z":-674.1}},
