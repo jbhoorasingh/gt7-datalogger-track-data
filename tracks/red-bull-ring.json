@@ -5,7 +5,7 @@
   "track": "Red Bull Ring",
   "runs": 2,
   "source_runs": {"b0b61ba4c845":2},
-  "updated_at": "2026-12-05T23:51:53.339621+00:00",
+  "updated_at": "2026-12-16T12:08:10.089350+00:00",
   "official": {"track":"Red Bull Ring","layout":"Full Course","official_id":"f3f7f9","official_name":"Red Bull Ring","turns":10,"length_m":4318,"reverse":false}
  },
  "edges": [
@@ -4247,7 +4247,21 @@
   {"x":562.19,"z":264.409,"hx":-0.96463,"hz":0.26362,"lap":3},
   {"x":565.605,"z":276.621,"hx":-0.96781,"hz":0.25167,"lap":4}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"Niki Lauda Turn","direction":"R","apex":{"x":129.8,"z":375.9},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"Muenzer Turn","direction":"L","apex":{"x":-220.8,"z":-177.3},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"Interwetten Corner","direction":null,"apex":{"x":-382.6,"z":-382.5},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"Rauch Turn","direction":null,"apex":{"x":397.2,"z":-310},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"T 5","direction":null,"apex":{"x":285.3,"z":-195.4},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"T 6","direction":null,"apex":{"x":-17.9,"z":-178.7},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"Graz Turn","direction":null,"apex":{"x":104.1,"z":70.9},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"T 8","direction":null,"apex":{"x":247.4,"z":-16.9},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"Jochen Rindt Turn","direction":"R","apex":{"x":785.9,"z":-29.5},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"T 10","direction":null,"apex":{"x":851.5,"z":152.6},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
- "sectors": []
+ "sectors": [
+  {"n":1,"name":"","end":{"x":-359.1,"z":-400}},
+  {"n":2,"name":"","end":{"x":-18.8,"z":-39.7}}
+ ]
 }
