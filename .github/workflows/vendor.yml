@@ -181,6 +181,8 @@ jobs:
           Opened by .github/workflows/vendor.yml. What moved, and what it did
           to signatures.json, is in the pull request body.
           MSG
+          # By name, because --delete-branch below may move HEAD back to main.
+          refreshed=$(git rev-parse HEAD)
           git push --force origin "$branch"
 
           title="Refresh the vendored captures from upstream"
@@ -188,8 +190,14 @@ jobs:
             title="$title (needs a decision)"
           fi
 
-          if url=$(gh pr view "$branch" --json url --jq .url 2>/dev/null); then
-            gh pr edit "$branch" --title "$title" --body-file body.md > /dev/null
+          # The branch name is reused, and `gh pr view <branch>` answers with a
+          # pull request that is already merged or closed when none is open. That
+          # run edited #115, two months merged, and opened nothing. So ask for an
+          # open one only, and from here on name the pull request by its url.
+          url=$(gh pr list --head "$branch" --base main --state open \
+                  --json url --jq '.[0].url // ""')
+          if [ -n "$url" ]; then
+            gh pr edit "$url" --title "$title" --body-file body.md > /dev/null
           elif [ "$clean" = "1" ]; then
             url=$(gh pr create --base main --head "$branch" \
                     --title "$title" --body-file body.md)
@@ -205,12 +213,16 @@ jobs:
           fi
 
           # A run that left a draft behind can be cleaned up by a later one.
-          gh pr ready "$branch" > /dev/null 2>&1 || true
+          gh pr ready "$url" > /dev/null 2>&1 || true
 
           # Mergeability is computed asynchronously, so a pull request created
           # a second ago is not always mergeable yet.
           for attempt in 1 2 3 4 5; do
-            if gh pr merge "$branch" --squash --delete-branch; then
+            gh pr merge "$url" --squash --delete-branch || true
+            # Its exit status is not the answer: it is also 0 for a pull request
+            # that was merged long ago. What landed is what main holds.
+            git fetch --quiet origin main
+            if git diff --quiet "$refreshed" FETCH_HEAD -- vendor/circuits.json; then
               merged=1
               break
             fi
@@ -218,7 +230,7 @@ jobs:
             sleep 10
           done
           if [ "${merged:-0}" != "1" ]; then
-            echo "Could not merge. The pull request is open at $url."
+            echo "::error::Could not merge: main does not hold the refreshed captures. See $url."
             exit 1
           fi
           echo "merged"
