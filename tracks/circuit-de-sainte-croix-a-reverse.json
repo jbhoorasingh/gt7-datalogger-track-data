@@ -5,7 +5,7 @@
   "track": "Circuit de Sainte-Croix - A (Reverse)",
   "runs": 25,
   "source_runs": {"2c3d5851f417":3,"b0b61ba4c845":22},
-  "updated_at": "2026-12-15T12:48:06.153625+00:00",
+  "updated_at": "2026-12-19T15:36:59.341247+00:00",
   "official": {"track":"Circuit de Sainte-Croix","layout":"Layout A","official_id":"9f7218","official_name":"Circuit de Sainte-Croix - A (Reverse)","turns":19,"length_m":9477,"reverse":true}
  },
  "edges": [
@@ -13065,7 +13065,7 @@
   {"x":8.879,"z":-445.211,"y":34.306,"hx":0.0435,"hz":-0.99905,"side":"R","kind":"edge","votes":{"edge":{"2c3d5851f417":[1,3]}},"run":3,"tw":1.496},
   {"x":8.921,"z":-599.075,"y":26.858,"hx":-0.22079,"hz":-0.97532,"side":"R","kind":"edge","votes":{"edge":{"2c3d5851f417":[1,3]}},"run":3,"tw":1.496},
   {"x":8.933,"z":-448.256,"y":34.161,"hx":0.07976,"hz":-0.99681,"side":"R","kind":"edge","votes":{"edge":{"b0b61ba4c845":[1,22]}},"run":22,"tw":1.501},
-  {"x":8.942,"z":-383.51,"y":37.721,"hx":-0.26758,"hz":-0.96354,"side":"R","kind":"edge","votes":{"auto":{"2c3d5851f417":[1,3],"b0b61ba4c845":[1,21]},"edge":{"2c3d5851f417":[1,3]}},"run":2,"tw":1.485},
+  {"x":8.942,"z":-383.51,"y":37.721,"hx":-0.26758,"hz":-0.96354,"side":"R","kind":"edge","votes":{"auto":{"2c3d5851f417":[1,3],"b0b61ba4c845":[2,21]},"edge":{"2c3d5851f417":[1,3]}},"run":2,"tw":1.485},
   {"x":8.979,"z":-381.778,"y":37.816,"hx":-0.48019,"hz":-0.87716,"side":"R","kind":"auto","votes":{"auto":{"b0b61ba4c845":[1,21]}},"run":21,"tw":1.492},
   {"x":8.983,"z":-383.453,"y":37.9,"hx":-0.33706,"hz":-0.94148,"side":"R","kind":"edge","votes":{"auto":{"2c3d5851f417":[1,3],"b0b61ba4c845":[2,22]},"edge":{"b0b61ba4c845":[1,22]}},"run":2,"tw":1.485},
   {"x":8.992,"z":-447.293,"y":34.204,"hx":0.06001,"hz":-0.9982,"side":"R","kind":"edge","votes":{"edge":{"2c3d5851f417":[1,3]}},"run":3,"tw":1.496},
