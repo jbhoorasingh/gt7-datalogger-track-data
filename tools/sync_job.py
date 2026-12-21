@@ -56,8 +56,11 @@ resolves `kind` from votes by its own rule; both validators insist the stored
 file. So the stored bundle keeps the format's own kinds and every vote, as
 evidence, and the policy is applied to what is derived from it: the compiled
 geometry the service publishes (a lone voter's wall is not drawn as a wall on
-the map) and the gate (a pull request whose stored kinds changed without
-quorum is not merged by a machine). A metre where two manual kinds both reach
+the map). The gate reports kinds that changed without quorum and does not
+hold the merge for them: the map already leaves them out, and on a circuit
+one account surveys, a second account to agree may never come. The
+datalogger resolves kinds from the votes by the bundle format's rule, so in
+the app a lone voter's mark does show. A metre where two manual kinds both reach
 quorum is a `quorum_conflict` for the admin, whose decision comes back through
 `GET /v1/kind-decisions` and is applied to the geometry on the next run.
 
@@ -860,6 +863,16 @@ def _describe_side(side: dict[str, Any]) -> str:
     return f"{_percent(side['pct'])}, {'closed' if side['closed'] else 'open'}, {gaps}"
 
 
+def _line_moved(before: Any, after: Any) -> float | None:
+    """How far a finish line's middle moved: None when there is no line after."""
+    try:
+        bx, bz = (before[0] + before[2]) / 2, (before[1] + before[3]) / 2
+        ax, az = (after[0] + after[2]) / 2, (after[1] + after[3]) / 2
+    except (IndexError, KeyError, TypeError):
+        return None
+    return math.hypot(ax - bx, az - bz)
+
+
 def evaluate_gate(inp: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
     """Every criterion, whichever way it went, in the shape the service prints.
 
@@ -875,17 +888,36 @@ def evaluate_gate(inp: dict[str, Any], settings: dict[str, Any]) -> dict[str, An
     criteria: list[dict[str, Any]] = []
 
     crossings = list(inp.get("crossings") or [])
-    criteria.append({"id": "finish_crossings", "label": "Finish crossings",
-                     "pass": len(crossings) >= min_crossings,
-                     "value": str(len(crossings)), "expected": f"at least {min_crossings}"})
-
     spread = crossing_spread(crossings)
     along = along_line_spread(crossings)
-    criteria.append({"id": "crossing_spread", "label": "Crossing spread",
-                     "pass": spread is not None and spread <= max_spread,
-                     "value": "not a position" if spread is None else
-                     _metres(spread) + (f" ({_metres(along)} along the line)" if along is not None else ""),
-                     "expected": f"within {_metres(max_spread)}"})
+    spread_value = ("not a position" if spread is None else
+                    _metres(spread) + (f" ({_metres(along)} along the line)" if along is not None else ""))
+    # The crossings place the finish line, and they only have to prove it once.
+    # A circuit that already publishes one keeps it unless an update moves it:
+    # a survey that adds border somewhere else does not have to cross the line
+    # again, and before this rule most updates waited for a person on exactly
+    # that, with nothing on the map at stake.
+    before_line = inp.get("previous_finish") if inp.get("published") else None
+    if before_line:
+        moved = _line_moved(before_line, inp.get("finish"))
+        criteria.append({"id": "finish_crossings", "label": "Finish crossings", "pass": True,
+                         "value": f"{len(crossings)}; not required, the published finish line stays",
+                         "expected": f"at least {min_crossings} before the first finish line is published"})
+        criteria.append({"id": "crossing_spread", "label": "Crossing spread", "pass": True,
+                         "value": f"{spread_value}; not required, the published finish line stays",
+                         "expected": f"within {_metres(max_spread)} before the first finish line is published"})
+        criteria.append({"id": "finish_line_held", "label": "Finish line held",
+                         "pass": moved is not None and moved <= max_spread,
+                         "value": "no finish line after the merge" if moved is None
+                         else f"moves {_metres(moved)}",
+                         "expected": f"the published finish line moves no more than {_metres(max_spread)}"})
+    else:
+        criteria.append({"id": "finish_crossings", "label": "Finish crossings",
+                         "pass": len(crossings) >= min_crossings,
+                         "value": str(len(crossings)), "expected": f"at least {min_crossings}"})
+        criteria.append({"id": "crossing_spread", "label": "Crossing spread",
+                         "pass": spread is not None and spread <= max_spread,
+                         "value": spread_value, "expected": f"within {_metres(max_spread)}"})
 
     contributor = str(inp.get("contributor_official_id", "")).strip()
     signature = str(inp.get("signature_official_id", "")).strip()
@@ -933,14 +965,22 @@ def evaluate_gate(inp: dict[str, Any], settings: dict[str, Any]) -> dict[str, An
         changes = list(inp.get("kind_changes") or [])
         uncorroborated = [c for c in changes if not c["corroborated"]]
         first = uncorroborated[0] if uncorroborated else None
-        criteria.append({"id": "kind_changes", "label": "Kind changes corroborated",
-                         "pass": not uncorroborated,
+        # Information, not a condition. The geometry the service publishes is
+        # compiled with `policy_kinds`, so a manual kind nobody else agrees
+        # with is not drawn whatever the stored bundle says. Holding the merge
+        # for it held nothing on the map, and on a circuit with one contributor,
+        # which is most of them, the second account never comes. A real
+        # disagreement between accounts is a `quorum_conflict` issue on its own.
+        # The datalogger resolves kinds from the votes by the bundle format's
+        # own rule, so there a lone account's mark does show.
+        criteria.append({"id": "kind_changes", "label": "Kind changes", "pass": True,
                          "value": (f"{len(changes)} change{'' if len(changes) == 1 else 's'}, all corroborated"
                                    if not uncorroborated else
-                                   f"{len(uncorroborated)} of {len(changes)} not corroborated"
+                                   f"{len(uncorroborated)} of {len(changes)} not corroborated, so not drawn"
+                                   " on the published map"
                                    + (f" (first at ({first['x']:.1f}, {first['z']:.1f}) side {first['side']}: "
                                       f"{first['from']} → {first['to']})" if first else "")),
-                         "expected": "every changed metre satisfies the corroboration policy"})
+                         "expected": "information only: the published map applies the corroboration policy"})
 
     failed = [c["id"] for c in criteria if not c["pass"]]
     return {"pass": not failed, "mode": "update" if inp.get("published") else "first_publication",
@@ -1767,6 +1807,8 @@ def process_track(ctx: Context, official_id: str, uploads: list[dict[str, Any]])
         "layout_accepted_at": accepted_at,
         "coverage": coverage,
         "previous_coverage": gate_coverage(compiled_before),
+        "finish": (compiled_after or {}).get("finish"),
+        "previous_finish": (compiled_before or {}).get("finish"),
         "coverage_accepted_at": coverage_acceptance(ctx.service.coverage_decisions(official_id), merged_ids),
         "kind_changes": changes,
     }, gate_settings)
@@ -2125,6 +2167,8 @@ def process_edit(ctx: Context, edit: dict[str, Any]) -> EditOutcome:
         "layout_accepted_at": str(accepted[-1].get("decided_at", "")) if accepted else "",
         "coverage": gate_coverage(compiled_after),
         "previous_coverage": gate_coverage(compiled_before),
+        "finish": (compiled_after or {}).get("finish"),
+        "previous_finish": (compiled_before or {}).get("finish"),
         "kind_changes": changes,
     }, ctx.policy.get("gate") or {})
     ctx.log(f"  gate {'passed' if gate['pass'] else 'failed: ' + ', '.join(gate['failed'])} (for the reviewer)")

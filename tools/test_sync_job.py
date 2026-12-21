@@ -135,6 +135,19 @@ def gate_input(**overrides: Any) -> dict[str, Any]:
 SETTINGS = {"min_finish_crossings": 3, "crossing_spread_m": 5, "require_full_coverage": True}
 
 
+def declining_gate() -> Any:
+    """The job with a gate that fails one ordinary criterion: the pull request
+    is opened and a person is asked, which is the case these tests are about."""
+    real = sync_job.evaluate_gate
+
+    def declining(inp: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
+        gate = real(inp, settings)
+        gate["failed"], gate["pass"] = ["finish_line_held"], False
+        return gate
+
+    return mock.patch.object(sync_job, "evaluate_gate", declining)
+
+
 def edge(x: float, z: float, side: str, votes: dict[str, dict[str, list[int]]]) -> dict[str, Any]:
     return {"x": x, "z": z, "y": None, "hx": 1.0, "hz": 0.0, "side": side,
             "kind": sync_job.resolve_kind(votes), "votes": votes, "run": 1, "tw": None}
@@ -383,13 +396,43 @@ class GateTests(unittest.TestCase):
         quiet = evaluate_gate({**held, "coverage_accepted_at": "2026-10-14T01:39:12Z"}, SETTINGS)
         self.assertNotIn("accepted", quiet["criteria"][-2]["value"])
 
+        # Reported, never a reason to hold: the published map leaves an
+        # uncorroborated manual kind out on its own.
         changed = evaluate_gate({**held, "kind_changes": [
             {"side": "L", "x": 12.34, "z": -5.0, "from": "auto", "to": "wall", "corroborated": False},
             {"side": "R", "x": 1.0, "z": 1.0, "from": "auto", "to": "straddle", "corroborated": True},
         ]}, SETTINGS)
-        self.assertEqual(changed["failed"], ["kind_changes"])
-        self.assertIn("1 of 2 not corroborated (first at (12.3, -5.0) side L: auto → wall)",
+        self.assertTrue(changed["pass"], changed["failed"])
+        self.assertIn("1 of 2 not corroborated, so not drawn on the published map "
+                      "(first at (12.3, -5.0) side L: auto → wall)",
                       changed["criteria"][-1]["value"])
+
+    def test_an_update_keeps_the_published_finish_line_rather_than_proving_it_again(self) -> None:
+        line = [0.0, -7.0, 0.0, 7.0]
+        update = gate_input(published=True, previous_coverage={"left": gate_side(), "right": gate_side()},
+                            kind_changes=[], crossings=[{"x": 0, "z": 0}],
+                            previous_finish=line, finish=[1.0, -7.0, 1.0, 7.0])
+        result = evaluate_gate(update, SETTINGS)
+        self.assertTrue(result["pass"], result["failed"])
+        ids = [c["id"] for c in result["criteria"]]
+        self.assertEqual(ids[:3], ["finish_crossings", "crossing_spread", "finish_line_held"])
+        self.assertIn("not required", result["criteria"][0]["value"])
+        self.assertEqual(result["criteria"][2]["value"], "moves 1 m")
+
+        # A survey that drags the published line further than the spread allows
+        # is held, and so is one that leaves no line at all.
+        dragged = evaluate_gate({**update, "finish": [9.0, -7.0, 9.0, 7.0]}, SETTINGS)
+        self.assertEqual(dragged["failed"], ["finish_line_held"])
+        gone = evaluate_gate({**update, "finish": None}, SETTINGS)
+        self.assertEqual(gone["failed"], ["finish_line_held"])
+
+        # Without a published line the crossings still have to place one, as
+        # they do for a first publication.
+        first_line = evaluate_gate({**update, "previous_finish": None}, SETTINGS)
+        self.assertEqual(first_line["failed"], ["finish_crossings"])
+        self.assertNotIn("finish_line_held", [c["id"] for c in first_line["criteria"]])
+        unpublished = evaluate_gate(gate_input(crossings=[{"x": 0, "z": 0}], previous_finish=line), SETTINGS)
+        self.assertEqual(unpublished["failed"], ["finish_crossings"])
 
 
 class CoverageAcceptanceTests(unittest.TestCase):
@@ -1197,12 +1240,12 @@ class EndToEndTests(unittest.TestCase):
     def test_a_pull_request_the_administrator_approved_is_merged_although_the_gate_declined(self) -> None:
         upload = survey_subset(self.existing, "feedbeef")
         service = FakeService([upload_row("upl_1", DEEP_FOREST, "feedbeef", BOB)], {"upl_1": upload})
-        service._policy["gate"]["min_finish_crossings"] = 99  # the gate declines
         service._policy["gate"]["auto_merge"] = False  # and would not merge anyway
         service.approvals.append({"official_id": DEEP_FOREST, "uploads": ["upl_1"],
                                   "decided_at": "2026-12-08T14:30:00Z"})
         forge = FakeForge(merges=True)
-        ok, outcomes = run(self.context(service, forge))
+        with declining_gate():  # a gate that would not merge it
+            ok, outcomes = run(self.context(service, forge))
 
         self.assertTrue(ok, self.log.getvalue())
         self.assertEqual(outcomes[0].action, "merged", self.log.getvalue())
@@ -1216,12 +1259,12 @@ class EndToEndTests(unittest.TestCase):
     def test_an_approval_of_other_uploads_merges_nothing(self) -> None:
         upload = survey_subset(self.existing, "feedbeef")
         service = FakeService([upload_row("upl_1", DEEP_FOREST, "feedbeef", BOB)], {"upl_1": upload})
-        service._policy["gate"]["min_finish_crossings"] = 99
         # Approved before upl_1 arrived: nobody has looked at this merge.
         service.approvals.append({"official_id": DEEP_FOREST, "uploads": ["upl_0"],
                                   "decided_at": "2026-12-01T00:00:00Z"})
         forge = FakeForge(merges=True)
-        ok, outcomes = run(self.context(service, forge))
+        with declining_gate():  # a gate that would not merge it
+            ok, outcomes = run(self.context(service, forge))
 
         self.assertTrue(ok, self.log.getvalue())
         self.assertEqual(forge.merged, [])
