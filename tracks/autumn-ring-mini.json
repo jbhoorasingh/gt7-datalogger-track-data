@@ -3,9 +3,9 @@
  "version": 5,
  "meta": {
   "track": "Autumn Ring - Mini",
-  "runs": 6,
-  "source_runs": {"b0b61ba4c845":6},
-  "updated_at": "2026-12-20T22:58:24.890361+00:00",
+  "runs": 10,
+  "source_runs": {"b0b61ba4c845":10},
+  "updated_at": "2026-12-21T20:07:58.288454+00:00",
   "official": {"track":"Autumn Ring","layout":"Mini","official_id":"89d3ed","official_name":"Autumn Ring - Mini","turns":11,"length_m":1285,"reverse":false}
  },
  "edges": [
@@ -1483,7 +1483,19 @@
   {"x":94.723,"z":254.942,"hx":-1,"hz":-0.00204,"lap":2},
   {"x":94.639,"z":269.371,"hx":-0.99999,"hz":-0.00481,"lap":3}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"T 1","direction":"R","apex":{"x":-56,"z":242.6},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"T 2","direction":"L","apex":{"x":78.8,"z":115.7},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"T 3","direction":"R","apex":{"x":26.7,"z":52.2},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"T 4","direction":"R","apex":{"x":20.2,"z":-21.4},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"T 5","direction":"R","apex":{"x":174.6,"z":-75.7},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"T 6","direction":"R","apex":{"x":225.2,"z":-46.8},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"T 7","direction":"R","apex":{"x":224.5,"z":1.3},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"T 8","direction":"L","apex":{"x":208.3,"z":40.6},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"T 9","direction":"L","apex":{"x":207.6,"z":100.3},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"T 10","direction":"R","apex":{"x":232.6,"z":156.7},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"T 11","direction":"R","apex":{"x":227.9,"z":240.8},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
  "sectors": [
   {"n":1,"name":"","end":{"x":59.4,"z":81.7}},
