@@ -3,9 +3,9 @@
  "version": 5,
  "meta": {
   "track": "Circuit de Sainte-Croix - A (Reverse)",
-  "runs": 25,
-  "source_runs": {"2c3d5851f417":3,"b0b61ba4c845":22},
-  "updated_at": "2026-12-19T15:36:59.341247+00:00",
+  "runs": 26,
+  "source_runs": {"2c3d5851f417":3,"b0b61ba4c845":23},
+  "updated_at": "2026-12-22T16:02:02.652350+00:00",
   "official": {"track":"Circuit de Sainte-Croix","layout":"Layout A","official_id":"9f7218","official_name":"Circuit de Sainte-Croix - A (Reverse)","turns":19,"length_m":9477,"reverse":true}
  },
  "edges": [
