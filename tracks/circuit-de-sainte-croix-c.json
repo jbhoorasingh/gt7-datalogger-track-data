@@ -5,7 +5,7 @@
   "track": "Circuit de Sainte-Croix - C",
   "runs": 2,
   "source_runs": {"b0b61ba4c845":2},
-  "updated_at": "2026-12-03T01:04:09.669960+00:00",
+  "updated_at": "2026-12-23T16:10:54.518905+00:00",
   "official": {"track":"Circuit de Sainte-Croix","layout":"Layout C","official_id":"041ba3","official_name":"Circuit de Sainte-Croix - C","turns":24,"length_m":10825,"reverse":false}
  },
  "edges": [
