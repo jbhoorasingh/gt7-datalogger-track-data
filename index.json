@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 132,
-  "surveyed": 109,
-  "points": 646371,
-  "corners_labelled": 1457,
+  "surveyed": 110,
+  "points": 650925,
+  "corners_labelled": 1471,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -261,7 +261,21 @@
    "type": "original",
    "reverse": true,
    "slug": "autodrome-lago-maggiore-west-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/autodrome-lago-maggiore-west-reverse.json",
+    "track": "Autodrome Lago Maggiore - West (Reverse)",
+    "points": 4554,
+    "manual_points": 4554,
+    "elevation_pct": 100.0,
+    "runs": 8,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 14,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-25T23:41:54.347434+00:00",
+    "bytes": 690038
+   }
   },
   {
    "official_id": "7828c0",
