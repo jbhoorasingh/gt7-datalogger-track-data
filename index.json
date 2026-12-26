@@ -4,8 +4,8 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 132,
-  "surveyed": 105,
-  "points": 630625,
+  "surveyed": 106,
+  "points": 634709,
   "corners_labelled": 1413,
   "corrected": 9
  },
@@ -2171,7 +2171,21 @@
    "type": "original",
    "reverse": true,
    "slug": "lake-louise-long-track-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/lake-louise-long-track-reverse.json",
+    "track": "Lake Louise Long Track (Reverse)",
+    "points": 4084,
+    "manual_points": 4084,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 0,
+    "sections": 0,
+    "sectors": 0,
+    "updated_at": "2026-12-25T17:41:47.555779+00:00",
+    "bytes": 616661
+   }
   },
   {
    "official_id": "97aa3b",
