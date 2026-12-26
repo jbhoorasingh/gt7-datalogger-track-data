@@ -460,6 +460,40 @@ class CoverageAcceptanceTests(unittest.TestCase):
         self.assertEqual(sync_job.coverage_acceptance(bare, ["upl_9", "upl_8"]), "")
 
 
+    LEVELLED = [{"issue_id": "iss_4", "official_id": "5ba087", "upload_id": "upl_1",
+                 "uploads": ["upl_1", "upl_2"], "sides": ["right"],
+                 "levels": {"right": {"before_pct": 99.4, "after_pct": 97.0}},
+                 "decided_at": "2026-12-20T09:00:00Z"}]
+
+    def coverage(self, left: float, right: float) -> dict[str, Any]:
+        return {"left": gate_side(left), "right": gate_side(right)}
+
+    def test_a_later_survey_that_loses_no_more_than_was_accepted_needs_no_new_answer(self) -> None:
+        # The logger sent the survey again: upl_3 was never in the question.
+        before, after = self.coverage(100, 99.4), self.coverage(100, 97.2)
+        self.assertEqual(sync_job.coverage_acceptance(self.LEVELLED, ["upl_1", "upl_3"], before, after),
+                         "2026-12-20T09:00:00Z")
+        # Exactly the accepted figure, as the service rounds it, is the same loss.
+        self.assertEqual(sync_job.coverage_acceptance(self.LEVELLED, ["upl_3"], before, self.coverage(100, 96.96)),
+                         "2026-12-20T09:00:00Z")
+
+    def test_a_bigger_loss_or_a_changed_map_is_asked_about_again(self) -> None:
+        before = self.coverage(100, 99.4)
+        self.assertEqual(sync_job.coverage_acceptance(self.LEVELLED, ["upl_3"], before, self.coverage(100, 96.5)), "")
+        # The other side going down was never accepted.
+        self.assertEqual(sync_job.coverage_acceptance(self.LEVELLED, ["upl_3"], before, self.coverage(99, 98)), "")
+        # The published map has moved since: a different starting point.
+        self.assertEqual(sync_job.coverage_acceptance(self.LEVELLED, ["upl_3"], self.coverage(100, 100),
+                                                      self.coverage(100, 98)), "")
+
+    def test_an_acceptance_without_levels_still_only_covers_its_uploads(self) -> None:
+        before, after = self.coverage(100, 99.4), self.coverage(100, 99.0)
+        self.assertEqual(sync_job.coverage_acceptance(self.DECISIONS, ["upl_1", "upl_3"], before, after), "")
+        self.assertEqual(sync_job.coverage_acceptance(self.DECISIONS, ["upl_1"], before, after), "2026-10-14T01:39:12Z")
+        # No figures given, as for a merge approval: the list is all there is.
+        self.assertEqual(sync_job.coverage_acceptance(self.LEVELLED, ["upl_3"]), "")
+
+
 # ── which layout a survey is of ─────────────────────────────────────────────
 
 
