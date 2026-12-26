@@ -4,9 +4,9 @@
  "bundle_format_version": 5,
  "counts": {
   "configurations": 132,
-  "surveyed": 108,
-  "points": 642836,
-  "corners_labelled": 1442,
+  "surveyed": 109,
+  "points": 646371,
+  "corners_labelled": 1457,
   "corrected": 9
  },
  "unmatched_bundles": [],
@@ -2774,7 +2774,21 @@
    "type": "original",
    "reverse": true,
    "slug": "sardegna-windmills-reverse",
-   "bundle": null
+   "bundle": {
+    "file": "tracks/sardegna-windmills-reverse.json",
+    "track": "Sardegna - Windmills (Reverse)",
+    "points": 3535,
+    "manual_points": 3535,
+    "elevation_pct": 100.0,
+    "runs": 2,
+    "sources": 1,
+    "finish_crossings": 2,
+    "corners": 15,
+    "sections": 0,
+    "sectors": 2,
+    "updated_at": "2026-12-25T21:36:54.732438+00:00",
+    "bytes": 534751
+   }
   },
   {
    "official_id": "ef3232",
