@@ -5,7 +5,7 @@
   "track": "Circuit de Barcelona-Catalunya Rallycross Layout",
   "runs": 5,
   "source_runs": {"88fcdd09894f":1,"ee31b971390e":4},
-  "updated_at": "2026-11-26T13:52:26.344903+00:00",
+  "updated_at": "2026-12-27T22:23:07.464871+00:00",
   "official": {"track":"Circuit de Barcelona-Catalunya","layout":"Rallycross Layout","official_id":"3bee8b","official_name":"Circuit de Barcelona-Catalunya Rallycross Layout","turns":11,"length_m":1133,"reverse":false}
  },
  "edges": [
