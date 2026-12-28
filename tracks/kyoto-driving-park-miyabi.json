@@ -5,7 +5,7 @@
   "track": "Kyoto Driving Park - Miyabi",
   "runs": 3,
   "source_runs": {"88fcdd09894f":1,"ee31b971390e":2},
-  "updated_at": "2026-11-21T22:02:58.410632+00:00",
+  "updated_at": "2026-12-27T22:23:36.151698+00:00",
   "official": {"track":"Kyoto Driving Park","layout":"Miyabi","official_id":"53f1ef","official_name":"Kyoto Driving Park - Miyabi","turns":7,"length_m":1953,"reverse":false}
  },
  "edges": [
