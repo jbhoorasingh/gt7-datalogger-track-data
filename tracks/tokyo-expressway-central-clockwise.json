@@ -5,7 +5,7 @@
   "track": "Tokyo Expressway - Central Clockwise",
   "runs": 5,
   "source_runs": {"2c3d5851f417":1,"88fcdd09894f":1,"ee31b971390e":3},
-  "updated_at": "2026-12-13T21:13:44.419785+00:00",
+  "updated_at": "2026-12-27T22:24:06.079769+00:00",
   "official": {"track":"Tokyo Expressway","layout":"Central Clockwise","official_id":"5aeb53","official_name":"Tokyo Expressway - Central Clockwise","turns":13,"length_m":4405,"reverse":false}
  },
  "edges": [
