@@ -5,7 +5,7 @@
   "track": "Tokyo Expressway - South Counterclockwise",
   "runs": 2,
   "source_runs": {"b0b61ba4c845":2},
-  "updated_at": "2026-12-28T00:24:50.804004+00:00",
+  "updated_at": "2026-12-28T08:44:13.214954+00:00",
   "official": {"track":"Tokyo Expressway","layout":"South Counterclockwise","official_id":"80ef82","official_name":"Tokyo Expressway - South Counterclockwise","turns":16,"length_m":6560,"reverse":false}
  },
  "edges": [
@@ -6749,7 +6749,31 @@
   {"x":-291.351,"z":16.725,"hx":-0.47366,"hz":0.88071,"lap":2},
   {"x":-286.585,"z":19.268,"hx":-0.47246,"hz":0.88135,"lap":2}
  ],
- "corners": [],
+ "corners": [
+  {"n":1,"name":"T 1","direction":"L","apex":{"x":-358.3,"z":165.4},"entry":null,"exit":null,"note":""},
+  {"n":2,"name":"T 2","direction":"L","apex":{"x":-442.8,"z":496.3},"entry":null,"exit":null,"note":""},
+  {"n":3,"name":"T 3","direction":"L","apex":{"x":105.5,"z":863.2},"entry":null,"exit":null,"note":""},
+  {"n":4,"name":"T 4","direction":"R","apex":{"x":718.6,"z":1109.8},"entry":null,"exit":null,"note":""},
+  {"n":5,"name":"T 5","direction":"R","apex":{"x":696.5,"z":1172.9},"entry":null,"exit":null,"note":""},
+  {"n":6,"name":"T 6","direction":"R","apex":{"x":611.3,"z":1139.8},"entry":null,"exit":null,"note":""},
+  {"n":7,"name":"T 7","direction":"L","apex":{"x":599.7,"z":1111.6},"entry":null,"exit":null,"note":""},
+  {"n":8,"name":"T 8","direction":"L","apex":{"x":584.4,"z":1081},"entry":null,"exit":null,"note":""},
+  {"n":9,"name":"T 9","direction":"R","apex":{"x":182.8,"z":882.2},"entry":null,"exit":null,"note":""},
+  {"n":10,"name":"T 10","direction":"L","apex":{"x":394.1,"z":319.9},"entry":null,"exit":null,"note":""},
+  {"n":11,"name":"T 11","direction":"R","apex":{"x":425.5,"z":119.9},"entry":null,"exit":null,"note":""},
+  {"n":12,"name":"T 12","direction":"L","apex":{"x":541.5,"z":-105.6},"entry":null,"exit":null,"note":""},
+  {"n":13,"name":"T 13","direction":"L","apex":{"x":615.5,"z":-359.7},"entry":null,"exit":null,"note":""},
+  {"n":14,"name":"T 14","direction":"R","apex":{"x":629.7,"z":-480.8},"entry":null,"exit":null,"note":""},
+  {"n":15,"name":"T 15","direction":"R","apex":{"x":756.7,"z":-720.8},"entry":null,"exit":null,"note":""},
+  {"n":16,"name":"T 16","direction":"R","apex":{"x":996.1,"z":-969.5},"entry":null,"exit":null,"note":""},
+  {"n":17,"name":"T 17","direction":"R","apex":{"x":879.9,"z":-807},"entry":null,"exit":null,"note":""},
+  {"n":18,"name":"T 18","direction":"L","apex":{"x":804.3,"z":-719.7},"entry":null,"exit":null,"note":""},
+  {"n":19,"name":"T 19","direction":"R","apex":{"x":565.9,"z":-379.7},"entry":null,"exit":null,"note":""},
+  {"n":20,"name":"T 20","direction":"L","apex":{"x":374.5,"z":-367.9},"entry":null,"exit":null,"note":""},
+  {"n":21,"name":"T 21","direction":"R","apex":{"x":267.2,"z":-330.1},"entry":null,"exit":null,"note":""},
+  {"n":22,"name":"T 22","direction":"L","apex":{"x":37.4,"z":-404.9},"entry":null,"exit":null,"note":""},
+  {"n":23,"name":"T 23","direction":"L","apex":{"x":-148.1,"z":-233.1},"entry":null,"exit":null,"note":""}
+ ],
  "sections": [],
  "sectors": [
   {"n":1,"name":"","end":{"x":516.2,"z":1037.4}},
