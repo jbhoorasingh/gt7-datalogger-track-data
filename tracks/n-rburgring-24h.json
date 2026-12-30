@@ -5,7 +5,7 @@
   "track": "Nürburgring 24h",
   "runs": 2,
   "source_runs": {"b0b61ba4c845":2},
-  "updated_at": "2026-12-28T15:15:41.961887+00:00",
+  "updated_at": "2026-12-29T14:16:49.663851+00:00",
   "official": {"track":"Nürburgring","layout":"24h","official_id":"fd4818","official_name":"Nürburgring 24h","turns":89,"length_m":25378,"reverse":false}
  },
  "edges": [
