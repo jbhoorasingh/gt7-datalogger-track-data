@@ -1593,14 +1593,56 @@ def pr_body(outcome: Outcome, config: dict[str, Any], uploads: list[dict[str, An
     return "\n".join(lines) + "\n"
 
 
-def coverage_acceptance(decisions: list[dict[str, Any]], merged_ids: list[str]) -> str:
+# Coverage figures are rounded to a tenth of a percent before they are sent,
+# so two readings of the same map can differ by that much.
+LEVEL_SLACK_PCT = 0.05
+
+
+def _within_levels(levels: Any, before: dict[str, Any] | None, after: dict[str, Any] | None) -> bool:
+    """Whether a merge loses no more than an accepted loss did.
+
+    The acceptance is of a published figure going down to another. It holds
+    while the map is still at that published figure, for any merge that keeps
+    at least the figure accepted. Once the published map has moved, it is a
+    different question. A side that does not go down needs nothing.
+    """
+    if not isinstance(levels, dict) or not levels or not before or not after:
+        return False
+    lowered = False
+    for side in ("left", "right"):
+        then, now = before[side]["pct"], after[side]["pct"]
+        if now >= then:
+            continue
+        lowered = True
+        level = levels.get(side)
+        if not isinstance(level, dict):
+            return False
+        try:
+            same_map = abs(float(level["before_pct"]) - then) <= LEVEL_SLACK_PCT
+            enough = now >= float(level["after_pct"]) - LEVEL_SLACK_PCT
+        except (KeyError, TypeError, ValueError):
+            return False
+        if not (same_map and enough):
+            return False
+    return lowered
+
+
+def coverage_acceptance(decisions: list[dict[str, Any]], merged_ids: list[str],
+                        before: dict[str, Any] | None = None,
+                        after: dict[str, Any] | None = None) -> str:
     """When a person accepted the coverage these uploads lose, if they did.
 
-    A `coverage_regressed` issue is measured over a set of uploads, and the
-    acceptance is of that set. It holds for a merge made of those uploads
-    (or fewer of them, when one was rejected since), and not for a merge
-    that a later survey has joined: that is a new loss nobody has looked at,
-    and the job asks about it. The newest acceptance that covers the merge
+    A `coverage_regressed` issue is measured over a set of uploads. The
+    acceptance holds for a merge made of those uploads (or fewer of them,
+    when one was rejected since).
+
+    It also holds, when the decision carries the figures it accepted
+    (`levels`) and the coverage before and after is given, for any merge
+    that starts from the same published map and loses no more. Without that,
+    every survey that arrived later was a new question, and a logger re-sends
+    its whole survey each time it saves, so on a circuit somebody was still
+    driving the answer was never used. A merge that loses more, or a map that
+    has changed since, is still asked about. The newest acceptance that holds
     is the one named on the gate.
     """
     wanted = {str(upload_id) for upload_id in merged_ids}
@@ -1611,7 +1653,7 @@ def coverage_acceptance(decisions: list[dict[str, Any]], merged_ids: list[str]) 
         covered = {str(upload_id) for upload_id in (decision.get("uploads") or [])}
         if not covered and decision.get("upload_id"):
             covered = {str(decision["upload_id"])}
-        if wanted <= covered:
+        if wanted <= covered or _within_levels(decision.get("levels"), before, after):
             latest = max(latest, str(decision.get("decided_at") or ""))
     return latest
 
@@ -1809,7 +1851,8 @@ def process_track(ctx: Context, official_id: str, uploads: list[dict[str, Any]])
         "previous_coverage": gate_coverage(compiled_before),
         "finish": (compiled_after or {}).get("finish"),
         "previous_finish": (compiled_before or {}).get("finish"),
-        "coverage_accepted_at": coverage_acceptance(ctx.service.coverage_decisions(official_id), merged_ids),
+        "coverage_accepted_at": coverage_acceptance(ctx.service.coverage_decisions(official_id), merged_ids,
+                                                    gate_coverage(compiled_before), coverage),
         "kind_changes": changes,
     }, gate_settings)
     outcome.gate = gate
